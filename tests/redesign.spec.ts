@@ -13,27 +13,42 @@ test('work evidence precedes projects and navigation reaches both sections', asy
   await expect(page.locator('.case-sources a[href="https://github.com/SpeakText/backend"]')).toHaveCount(1);
 });
 
-test('actual before and after evidence is keyboard operable without javascript', async ({ browser }) => {
-  const context=await browser.newContext({javaScriptEnabled:false});
-  const page=await context.newPage();
-  await page.goto(base);
-  const detail=page.locator('.before-evidence');
-  await expect(detail.locator('img')).not.toBeVisible();
-  await detail.locator('summary').focus();
-  await page.keyboard.press('Enter');
-  await expect(detail).toHaveAttribute('open','');
-  await expect(detail.getByRole('img')).toBeVisible();
-  expect(await detail.getByRole('img').evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
-  await context.close();
+test('both comparison screens are visible without javascript and ordered before then after', async ({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false});
+ const page=await context.newPage();
+ for(const path of ['', 'projects/forgesync/']){
+  for(const width of [390,1440]){
+   await page.setViewportSize({width,height:900});
+   await page.goto(`${base}${path}`);
+   const comparison=page.locator('.forge-comparison');
+   await expect(comparison.locator('figure')).toHaveCount(2);
+   const images=comparison.locator('img');
+   await expect(images.nth(0)).toBeVisible();
+   await expect(images.nth(1)).toBeVisible();
+   for(const img of await images.all())expect(await img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
+   const left=await images.nth(0).boundingBox(), right=await images.nth(1).boundingBox();
+   if(width>760){expect(left!.x+left!.width).toBeLessThan(right!.x);expect(Math.abs(left!.y-right!.y)).toBeLessThan(2);}
+   else expect(left!.y+left!.height).toBeLessThan(right!.y);
+   await expect(comparison).toContainText('멈춤 3시간 2분과 기록 없음 3시간 30분');
+   await expect(comparison.locator('details')).toHaveCount(0);
+  }
+ }
+ await context.close();
 });
 
-test('education expands without hiding the core introduction', async ({ page }) => {
-  await page.goto(base);
-  const credential=page.locator('.credential').filter({hasText:'UC San Diego'});
-  await expect(credential.locator('p')).not.toBeVisible();
-  await credential.locator('summary').click();
-  await expect(credential.locator('p')).toBeVisible();
-  await expect(credential.locator('p')).toContainText('준지도학습');
+test('education is visible before cases in two desktop columns and one mobile column', async ({page})=>{
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:900});await page.goto(base);
+  const cards=page.locator('.credential');
+  await expect(cards).toHaveCount(4);
+  await expect(page.locator('.credentials details')).toHaveCount(0);
+  for(const card of await cards.all())await expect(card.locator('.credential-description')).toBeVisible();
+  await expect(cards.filter({hasText:'UC San Diego'})).toContainText('준지도학습');
+  expect(await page.locator('#about').evaluate(el=>!!(el.compareDocumentPosition(document.querySelector('#cases')!)&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  const first=await cards.nth(0).boundingBox(),second=await cards.nth(1).boundingBox();
+  if(width>760){expect(first!.x+first!.width).toBeLessThan(second!.x);expect(first!.y).toBe(second!.y);}
+  else expect(first!.y+first!.height).toBeLessThan(second!.y);
+ }
 });
 
 test('reduced motion leaves content visible with no running animations', async ({ page }) => {

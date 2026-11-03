@@ -36,8 +36,8 @@ test('reduced motion disables smooth scrolling', async ({ page }) => {
 test('failed images retain context and source links', async ({ page }) => {
   await page.route('**/*.{webp,png,avif}', route=>route.abort());
   await page.goto(`${base}projects/forgesync/`);
-  await expect(page.locator('.project-figure figcaption')).toContainText('기록이 없는 시간');
-  await expect(page.locator('.project-figure figcaption').getByRole('link',{name:'원본 근거'})).toHaveAttribute('href','https://github.com/hsjni0110/forge-sync');
+  await expect(page.locator('.forge-comparison')).toContainText('멈춤 3시간 2분과 기록 없음 3시간 30분');
+  await expect(page.locator('.case-sources').getByRole('link',{name:'저장소'})).toHaveAttribute('href','https://github.com/hsjni0110/forge-sync');
   await expect(page.getByRole('heading',{name:'설비 1대·하루 기록의 검증 한계',exact:true})).toBeVisible();
 });
 test('404 offers a working way home', async ({ page }) => {

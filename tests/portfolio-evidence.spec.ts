@@ -8,7 +8,6 @@ test('hero omits work index and writing links connect to actual articles', async
   await expect(page.locator('#writing a[href*="Context-Engineering"]')).toHaveCount(1);
   await expect(page.locator('.experience-row').first().locator('.tech-tags li')).toHaveText(['PostgreSQL','Citus','dbt','SQL']);
   const research=page.locator('.credential').filter({hasText:'UC San Diego'});
-  await research.locator('summary').click();
   await expect(research.locator('a')).toHaveAttribute('href','https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12318857');
 });
 test('agent case explains context and validation with repository evidence', async ({ page }) => {

@@ -7,6 +7,7 @@ import TechTags from '../components/TechTags.astro';
 import PencilFigure from '../components/PencilFigure.astro';
 import Sketch from '../components/Sketch.astro';
 import Figure from '../components/Figure.astro';
+import ForgeComparison from '../components/ForgeComparison.astro';
 import { withBase } from '../lib/paths';
 import '../styles/prose.css';
 interface Props { project: CollectionEntry<'projects'> }
@@ -21,7 +22,8 @@ const related = (await getCollection('projects')).filter(x => x.id !== project.i
       <p class="case-project">{p.title} <span>{p.kind === 'team' ? '팀 프로젝트' : '개인 프로젝트'} · {p.period}</span></p>
       <div class="case-title-art"><h1>{p.lead}</h1><Sketch kind={project.id==='speaktext'?'voice':project.id==='forgesync'?'data':'work'} /></div>
       {['speaktext','forgesync'].includes(project.id) && <TechTags items={project.id==='speaktext'?['Java','Spring Boot','LLM']:['Python','Java','Spring Boot','TypeScript','PostgreSQL']} />}
-      {p.hero && <Figure {...p.hero} sourceUrl={p.hero.sourceUrl || p.sources[0]?.url} eager />}
+      {p.hero && project.id!=='forgesync' && <Figure {...p.hero} sourceUrl={p.hero.sourceUrl || p.sources[0]?.url} eager />}
+      {project.id==='forgesync' && <><p class="case-comparison-intro">가장 오래 멈춘 시간을 첫 문장으로 알려주고, 해당 구간으로 바로 이동하는 화면을 구현했습니다. 기록이 끊긴 시간은 멈춤과 따로 표시했습니다.</p><ForgeComparison /></>}
     </header>
     <div class="case-body shell">
       <div class="prose"><PencilFigure kind={project.id as 'speaktext'|'forgesync'|'db-fleet-ops'|'reservation-system'} /><slot />
@@ -32,3 +34,7 @@ const related = (await getCollection('projects')).filter(x => x.id !== project.i
   <section class="related-section soft"><div class="shell"><h2>다른 프로젝트</h2><div class="more-list">{related.map(x=><a class="more-link" href={withBase(`/projects/${x.id}/`)}><h3>{x.data.title}</h3><p>{x.data.description}</p><span>사례 읽기 →</span></a>)}</div></div></section>
   <section class="case-contact shell"><h2>채용·협업 문의</h2><ContactLinks /></section>
 </SiteLayout>
+
+<style>
+.case-comparison-intro{font-size:17px;line-height:1.9;max-width:800px;margin-top:24px;color:var(--muted)}
+</style>

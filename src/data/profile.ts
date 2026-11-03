@@ -9,7 +9,7 @@ export const profile = {
   ],
   education: [
     { title: '충남대학교 컴퓨터융합학부', detail: '학사 · 2020.03 — 2026.02', description: '재학 중 동아리의 백엔드 교육과 팀 프로젝트에 참여하고, 스타트업의 서비스 개발·데이터 처리 업무를 경험했습니다.' },
-    { title: '현대자동차 HINT 제조지능화 과정', detail: '2026.07 — 현재 · 2026.10 기준', description: '제조 공정·설비와 데이터의 생성·활용 방식을 배우고 있습니다. 공개 CNC 기록으로 작업·멈춤·기록 누락을 구분하고 원본을 조회하는 ForgeSync를 개발했습니다.' },
+    { title: '현대자동차 HINT 제조지능화 과정', detail: '2026.07 — 2026.10', description: '제조 공정·설비와 데이터의 생성·활용 방식을 배우고 있습니다. 공개 CNC 기록으로 작업·멈춤·기록 누락을 구분하고 원본을 조회하는 ForgeSync를 개발했습니다.' },
     { title: 'UC San Diego Qualcomm Institute', url: 'https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12318857', linkLabel: '금융 감성 분석을 위한 BERT 모델 결합 준지도 학습 접근법', detail: 'AI 연구 교육 프로그램 · 2025.01 — 2025.02', description: '비라벨 금융 텍스트를 활용한 BERT 준지도학습을 연구했습니다. Self-training과 의사 라벨링을 적용하고, 학습 조건 조정과 교차검증을 거쳐 연구 방법·결과를 논문으로 정리했습니다.' },
   ],
   activities: [

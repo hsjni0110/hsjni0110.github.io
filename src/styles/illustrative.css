@@ -17,3 +17,13 @@
 @media(max-width:760px){.text-case .story-copy{display:block}.text-case .story-description{margin-top:16px}.case-preview-links .text-link{margin-top:10px}.text-case .project-head{padding-right:0}}
 .portrait-art.character-art{width:100%;padding-top:0;margin-top:0;align-self:center}.portrait-hero-inner{min-height:580px}.portrait-art.character-art .character-player{max-width:490px}@media(max-width:760px){.portrait-hero-inner{min-height:0}.portrait-art.character-art{width:100%;margin-top:12px}.portrait-art.character-art .character-player{max-width:340px}}
 .experience-detail{min-width:0}
+
+.about-section .about-grid{display:block}
+.about-section .about-copy{margin-bottom:32px}
+.about-section .credentials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.about-section .credential{margin:0;min-width:0;padding:28px;background:#fcfdfb;border:1px solid #c3d9de;border-radius:5px}
+.about-section .credential h3{font-size:21px;line-height:1.5;overflow-wrap:anywhere}
+.about-section .credential-detail{font-size:14px;line-height:1.7;color:var(--muted);margin:9px 0 20px;padding:0}
+.about-section .credential-description{font-size:16px;line-height:1.9;color:var(--muted);margin:0;padding:0}
+.about-section .credential-source{margin:14px 0 0;font-size:14px;line-height:1.8}
+@media(max-width:760px){.about-section .credentials{grid-template-columns:1fr;gap:18px}.about-section .credential{padding:22px}.about-section .credential h3{font-size:20px}.about-section .about-copy{margin-bottom:25px}}

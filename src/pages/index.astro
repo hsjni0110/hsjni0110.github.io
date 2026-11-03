@@ -19,6 +19,11 @@ const projects = (await getCollection('projects')).sort((a,b)=>a.data.order-b.da
     <div class="shell"><div class="section-heading" data-reveal><span class="section-label">실무 경험</span><h2 id="work-title">서비스 개발·배치 개선</h2></div><Experience /></div>
   </section>
 
+  <section class="section about-section" id="about" aria-labelledby="about-title"><div class="shell about-grid">
+    <div class="about-copy" data-reveal><h2 id="about-title">학력·교육·활동</h2></div>
+    <div class="credentials">{[...profile.education,...profile.activities].map(x=><article class="credential" data-reveal><header><h3>{x.title}</h3><p class="credential-detail">{x.detail}</p></header><p class="credential-description">{x.description}</p>{'url' in x && <a class="credential-source text-link" href={x.url}>논문 보기 · {x.linkLabel} <span aria-hidden="true">↗</span></a>}</article>)}</div>
+  </div></section>
+
   <section class="selected-work" id="cases" aria-labelledby="cases-title">
     <div class="shell section-heading" data-reveal><span class="section-label">대표 사례</span><h2 id="cases-title">SpeakText · ForgeSync</h2></div>
     {projects.filter(x=>x.data.featured).map(project=><ProjectStory project={project} />)}
@@ -31,10 +36,7 @@ const projects = (await getCollection('projects')).sort((a,b)=>a.data.order-b.da
     <div class="writing-list">{writing.map(post=><article data-reveal><Sketch kind="writing" class="writing-sketch" /><time>{post.date}</time><h3><a href={post.url}>{post.title} <span aria-hidden="true">↗</span></a></h3><p>{post.description}</p><TechTags items={post.tags} /></article>)}</div>
   </div></section>
 
-  <section class="section about-section" id="about"><div class="shell about-grid">
-    <div class="about-copy" data-reveal><h2>학력·교육·활동</h2></div>
-    <div class="credentials">{[...profile.education,...profile.activities].map(x=><details class="credential" data-reveal><summary><div><h3>{x.title}</h3><span>{x.detail}</span></div><span class="disclosure-mark" aria-hidden="true">+</span></summary><p>{x.description}</p>{'url' in x && <a class="credential-source text-link" href={x.url}>논문 보기 · {x.linkLabel} <span aria-hidden="true">↗</span></a>}</details>)}</div>
-  </div></section>
+
 
   <section class="contact-section" id="contact"><div class="shell contact-grid" data-reveal><div><span class="section-label">연락</span><h2>채용 · 협업</h2></div><div><ContactLinks /><a class="contact-address" href={`mailto:${profile.email}`}>{profile.email}</a></div></div></section>
 </SiteLayout>
