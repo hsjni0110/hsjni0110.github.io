@@ -15,10 +15,9 @@ test('character motion pauses and respects reduced motion',async({page})=>{
  await expect(player).toHaveAttribute('data-frame','0');
  await expect(page.getByRole('button',{name:'정지 화면',exact:true})).toBeDisabled();
 });
-test('work link text has room at narrow and desktop widths',async({page})=>{
+test('hero stays within narrow and desktop widths',async({page})=>{
  for(const width of [360,726,1100]){
  await page.setViewportSize({width,height:850});await page.goto(base);
- for(const title of await page.locator('.portrait-work strong').all())expect((await title.boundingBox())!.width).toBeGreaterThan(150);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
  }
 });

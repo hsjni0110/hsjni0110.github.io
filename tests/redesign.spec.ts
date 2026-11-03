@@ -1,11 +1,13 @@
 import { test, expect } from '@playwright/test';
 const base = process.env.TEST_BASE_PATH || '/';
 
-test('work evidence precedes projects and work links navigate to their cases', async ({ page }) => {
+test('work evidence precedes projects and navigation reaches both sections', async ({ page }) => {
   await page.goto(base);
   expect(await page.locator('#experience').evaluate(el => !!(el.compareDocumentPosition(document.querySelector('#cases')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-  await page.locator('.portrait-work a[href="#speaktext"]').click();
-  await expect(page).toHaveURL(/#speaktext$/);
+  await page.locator('.nav-links a[href$="#experience"]').click();
+  await expect(page).toHaveURL(/#experience$/);
+  await page.locator('.nav-links a[href$="#cases"]').click();
+  await expect(page).toHaveURL(/#cases$/);
   await expect(page.locator('#speaktext .service-intro')).toBeVisible();
   await page.locator('#speaktext .story-link').click();
   await expect(page.locator('.case-sources a[href="https://github.com/SpeakText/backend"]')).toHaveCount(1);
@@ -53,4 +55,24 @@ test('mobile introduces each case before its explanatory figure', async ({ page 
   }
   await expect(page.locator('.speaker-example')).toHaveCount(0);
   await expect(page.locator('a[href*="/pull/"]')).toHaveCount(0);
+});
+
+
+test('case backgrounds match and reading text stays at least 14px', async ({page})=>{
+ for(const width of [360,768,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const path of ['', 'projects/speaktext/']){
+   await page.goto(`${base}${path}`);
+   const small=await page.locator('body').evaluate(body=>Array.from(body.querySelectorAll('*')).filter(el=>{
+    if(!(el instanceof HTMLElement)||el.closest('[aria-hidden="true"]')||!el.getClientRects().length)return false;
+    const ownText=Array.from(el.childNodes).some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent?.trim());
+    return ownText&&parseFloat(getComputedStyle(el).fontSize)<14;
+   }).map(el=>el.tagName+': '+el.textContent?.trim().slice(0,50)));
+   expect(small).toEqual([]);
+  }
+  await page.goto(base);
+  const colors=await page.locator('.project-story').evaluateAll(items=>items.map(el=>getComputedStyle(el).backgroundColor));
+  expect(colors).toHaveLength(2);
+  expect(colors[0]).toBe(colors[1]);
+ }
 });
