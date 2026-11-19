@@ -13,6 +13,7 @@ import '../styles/prose.css';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const p = project.data;
+const fleet = project.id === 'db-fleet-ops';
 const related = (await getCollection('projects')).filter(x => x.id !== project.id).sort((a,b) => a.data.order-b.data.order).slice(0,2);
 ---
 <SiteLayout title={`${p.title} | 한석진 포트폴리오`} description={p.description}>
@@ -22,11 +23,16 @@ const related = (await getCollection('projects')).filter(x => x.id !== project.i
       <p class="case-project">{p.title} <span>{p.kind === 'team' ? '팀 프로젝트' : '개인 프로젝트'} · {p.period}</span></p>
       <div class="case-title-art"><h1>{p.lead}</h1><Sketch kind={project.id==='speaktext'?'voice':project.id==='forgesync'?'data':'work'} /></div>
       {['speaktext','forgesync'].includes(project.id) && <TechTags items={project.id==='speaktext'?['Java','Spring Boot','LLM']:['Python','Java','Spring Boot','TypeScript','PostgreSQL']} />}
-      {p.hero && project.id!=='forgesync' && <Figure {...p.hero} sourceUrl={p.hero.sourceUrl || p.sources[0]?.url} eager />}
-      {project.id==='forgesync' && <><p class="case-comparison-intro">가장 오래 멈춘 시간을 첫 문장으로 알려주고, 해당 구간으로 바로 이동하는 화면을 구현했습니다. 기록이 끊긴 시간은 멈춤과 따로 표시했습니다.</p><ForgeComparison /></>}
+      {fleet && <TechTags items={['MySQL', 'Java', 'Spring Boot', 'Go', 'Vue 3']} />}
+      {p.hero && project.id !== 'forgesync' && (
+        <div class:list={{ 'fleet-hero': fleet }}>
+          <Figure {...p.hero} sourceUrl={fleet ? undefined : p.hero.sourceUrl || p.sources[0]?.url} eager />
+        </div>
+      )}
+      {project.id==='forgesync' && <><ul class="case-comparison-intro copy-list"><li>가장 오래 멈춘 시간 요약과 조사 구간 바로가기 구현</li><li>설비 정지와 데이터가 끊긴 시간의 집계 분리</li></ul><ForgeComparison /></>}
     </header>
     <div class="case-body shell">
-      <div class="prose"><PencilFigure kind={project.id as 'speaktext'|'forgesync'|'db-fleet-ops'|'reservation-system'} /><slot />
+      <div class="prose">{!fleet && <PencilFigure kind={project.id as 'speaktext'|'forgesync'|'reservation-system'} />}<slot />
         {p.sources.length>0 && <section class="case-sources"><h2 id="sources">코드·문서</h2><ul>{p.sources.map(source=><li><a href={source.url}>{source.label} <span aria-hidden="true">↗</span></a></li>)}</ul></section>}
       </div>
     </div>
@@ -37,4 +43,5 @@ const related = (await getCollection('projects')).filter(x => x.id !== project.i
 
 <style>
 .case-comparison-intro{font-size:17px;line-height:1.9;max-width:800px;margin-top:24px;color:var(--muted)}
+.fleet-hero { width: min(100%, 570px, 73svh); margin-inline: auto; }
 </style>

@@ -1,12 +1,11 @@
 ---
-interface Props { kind?:'batch'|'speaktext'|'forgesync'|'db-fleet-ops'|'reservation-system' }
+interface Props { kind?:'batch'|'speaktext'|'forgesync'|'reservation-system' }
 const {kind='batch'}=Astro.props;
 const configs={
- batch:{labels:['분산 원본','임시 테이블','분산 대상'],caption:'중간 결과를 모았다가 재분배하던 경로에서, 분산 대상으로 직접 적재하는 경로로 변경했습니다.',icons:['database','paper','database']},
- speaktext:{labels:['발화자 색 구분','수정할 대사 선택','발화자 일괄 변경'],caption:'발화자를 색으로 구분하고, 잘못 연결된 대사를 골라 한 번에 수정하는 화면과 API를 구현했습니다.',icons:['voices','select','edit']},
- forgesync:{labels:['작업·멈춤·기록 없음','조사할 구간 선택','당시 원본 조회'],caption:'기록이 없는 시간을 정지에서 분리하고, 선택한 구간의 원본 기록을 조회하도록 구성했습니다.',icons:['timeline','search','paper']},
- 'db-fleet-ops':{labels:['백업 파일','임시 DB 복원','필수 테이블 조회'],caption:'파일 생성 여부 대신 실제 복원과 조회를 확인하고, 임시 DB 정리 실패는 별도 상태로 기록했습니다.',icons:['paper','database','check']},
- 'reservation-system':{labels:['좌석 선점','결제 대기','미결제 5분 후 해제'],caption:'결제 중인 좌석을 선점하고, 결제하지 않은 예약의 좌석은 5분 후 해제하도록 구현했습니다.',icons:['seat','lock','clock']},
+ batch:{labels:['분산 원본','임시 테이블','분산 대상'],caption:'임시 테이블을 거치는 재분배 경로를 분산 대상 테이블 직접 적재로 변경',icons:['database','paper','database']},
+ speaktext:{labels:['발화자 색 구분','수정할 대사 선택','발화자 일괄 변경'],caption:'발화자별 색 구분 및 잘못 연결된 대사의 일괄 수정 화면·API 구현',icons:['voices','select','edit']},
+ forgesync:{labels:['작업·멈춤·기록 없음','조사할 구간 선택','당시 원본 조회'],caption:'설비 정지와 기록 누락 분리, 선택 구간의 원본 기록 조회',icons:['timeline','search','paper']},
+ 'reservation-system':{labels:['좌석 선점','결제 대기','미결제 5분 후 해제'],caption:'결제 중 좌석 선점, 미결제 예약의 5분 만료와 좌석 해제',icons:['seat','lock','clock']},
 };
 const config=configs[kind];
 const paths:Record<string,string[]>={
@@ -17,7 +16,6 @@ const paths:Record<string,string[]>={
  edit:['M34 19 113 22 115 88 32 88 34 19Z','M57 66 113 12 127 26 71 78 52 82 57 66Z','M105 22 117 34M54 47 78 48'],
  timeline:['M14 72C49 74 118 71 149 72','M20 63 21 36 50 37 51 63M104 63 104 36 137 37 138 64','M61 48 92 48M64 54 88 54','M74 32Q80 21 87 33Q91 38 80 43L80 45M80 59 80 61'],
  search:['M42 28C76 5 115 27 109 55C106 87 51 88 36 61C28 48 31 36 42 28Z','M108 72 142 95M102 78 135 99','M52 41 90 41M52 54 81 54'],
- check:['M33 19 119 19 120 89 31 90 33 19Z','M51 45 66 59 96 31','M50 74 98 73'],
  seat:['M40 15 112 17 113 57 41 55 40 15Z','M31 61 122 61 126 75 29 75 31 61Z','M40 76 37 94M114 76 118 94'],
  lock:['M37 46 119 46 121 92 35 91 37 46Z','M53 45 53 29C53 1 108 4 105 31L105 45','M76 63C65 64 69 75 77 76C86 74 87 64 76 63ZM77 76 77 82'],
  clock:['M83 10C130 14 143 66 112 89C78 112 27 84 28 51C27 22 59 7 83 10Z','M80 27 79 55 105 66','M18 20 37 16M16 15 21 31'],

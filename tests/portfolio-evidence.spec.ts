@@ -15,5 +15,5 @@ test('agent case explains context and validation with repository evidence', asyn
   await expect(page.locator('#ai-workflow')).toBeVisible();
   await expect(page.locator('.prose')).toContainText('RED–GREEN–REFACTOR');
   await expect(page.locator('.prose a[href$="/scripts/verify"]')).toHaveCount(1);
-  await expect(page.locator('.prose a[href$="/AGENTS.md"]')).toHaveCount(2);
+  await expect(page.locator('.prose a[href$="/AGENTS.md"]')).toHaveCount(1);
 });

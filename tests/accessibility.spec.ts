@@ -43,7 +43,7 @@ test('failed images retain context and source links', async ({ page }) => {
 test('404 offers a working way home', async ({ page }) => {
   await page.goto(`${base}404.html`);
   await page.getByRole('link',{name:'첫 화면으로 돌아가기'}).click();
-  await expect(page.locator('[data-project]')).toHaveCount(2);
+  await expect(page.locator('[data-project]')).toHaveCount(3);
 });
 test('two hundred percent zoom keeps text and contact usable', async ({ page }) => {
   await page.setViewportSize({width:1440,height:1000});

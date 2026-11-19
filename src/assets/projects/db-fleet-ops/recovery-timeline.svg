@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="344" viewBox="0 0 620 344" role="img" aria-labelledby="title desc">
+  <title id="title">주문을 잘못 삭제하기 직전으로 복구</title>
+  <desc id="desc">주문 1번만 있을 때 백업하고 2번과 3번을 등록했습니다. 삭제 직전까지만 로그를 재생하면 1, 2, 3번이 남습니다. 이후의 3번 삭제와 4번 등록은 적용하지 않습니다.</desc>
+  <rect width="620" height="344" rx="8" fill="#f8fbfa"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+    <path d="M50 52V142M50 232V296" fill="none" stroke="#a6c4c6" stroke-width="3"/>
+    <circle cx="50" cy="52" r="7" fill="#306566"/>
+    <circle cx="50" cy="112" r="7" fill="#306566"/>
+    <circle cx="50" cy="250" r="7" fill="#b46853"/>
+    <circle cx="50" cy="296" r="7" fill="#798789"/>
+    <g fill="#253a43" font-size="25">
+      <text x="76" y="60">1번 주문 백업</text>
+      <text x="76" y="120">2번과 3번 주문 등록</text>
+      <text x="76" y="258">3번 주문을 실수로 삭제</text>
+      <text x="76" y="304">4번 주문 등록</text>
+    </g>
+    <rect x="32" y="147" width="556" height="74" rx="6" fill="#e2efed" stroke="#a6c4c6"/>
+    <text x="54" y="178" fill="#24494b" font-size="25" font-weight="700">여기서 로그 재생 중지</text>
+    <text x="54" y="205" fill="#345c5d" font-size="23">복원본에 남는 주문 1·2·3번</text>
+  </g>
+</svg>

@@ -72,6 +72,18 @@ test('mobile introduces each case before its explanatory figure', async ({ page 
   await expect(page.locator('a[href*="/pull/"]')).toHaveCount(0);
 });
 
+test('DB FleetOps has one compact representative screenshot', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${base}projects/db-fleet-ops/`);
+  const figure = page.locator('main figure');
+  await expect(figure).toHaveCount(1);
+  const image = figure.getByRole('img', { name: /대기 세션 2267/ });
+  await expect(image).toBeVisible();
+  expect((await image.boundingBox())!.height).toBeLessThanOrEqual(340);
+  await expect(figure.getByRole('link', { name: '화면 크게 보기' })).toHaveAttribute('href', /lock-wait.*\.jpg$/);
+  await expect(page.getByRole('combobox')).toHaveCount(0);
+});
+
 
 test('case backgrounds match and reading text stays at least 14px', async ({page})=>{
  for(const width of [360,768,1440]){
@@ -87,7 +99,7 @@ test('case backgrounds match and reading text stays at least 14px', async ({page
   }
   await page.goto(base);
   const colors=await page.locator('.project-story').evaluateAll(items=>items.map(el=>getComputedStyle(el).backgroundColor));
-  expect(colors).toHaveLength(2);
-  expect(colors[0]).toBe(colors[1]);
+  expect(colors).toHaveLength(3);
+  expect(new Set(colors).size).toBe(1);
  }
 });
