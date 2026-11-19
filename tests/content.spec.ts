@@ -8,11 +8,11 @@ test('withdrawn project is absent from public pages', async ({ page, request }) 
 });
 test('case outcomes retain their scope', async ({ page }) => {
   await page.goto(`${base}projects/speaktext/`);
-  await expect(page.locator('article')).toContainText('팀 내부 사용의 정성적 피드백');
+  await expect(page.locator('article')).toContainText('실제 작가 대상 사용성 시험과 수정 시간 측정은 진행하지 않았습니다');
   await page.goto(`${base}projects/forgesync/`);
-  await expect(page.locator('article')).toContainText('실제 정상·불량 정답이 없어 탐지 정확도 개선은 미검증');
+  await expect(page.locator('article')).toContainText('정답 데이터가 없어 판정 정확도는 측정하지 못했습니다');
   await page.goto(`${base}projects/reservation-system/`);
-  await expect(page.locator('article')).toContainText('결제 이벤트 지연과 선점 만료가 겹치는 경우의 처리 우선순위 미정의');
+  await expect(page.locator('article')).toContainText('결제 완료와 만료가 겹쳤을 때의 처리 규칙은 아직 구현하지 않았습니다');
 });
 test('forgesync provides the actual before and after screen evidence', async ({ page }) => {
   await page.goto(`${base}projects/forgesync/`);

@@ -25,11 +25,11 @@ test('hero stays within narrow and desktop widths',async({page})=>{
 
 test('each case has a readable pencil explanation without motion',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
- for(const id of ['speaktext','forgesync','db-fleet-ops','reservation-system']){
+ for(const id of ['speaktext','forgesync','reservation-system']){
   await page.goto(`${base}projects/${id}/`);
   await expect(page.locator('.pencil-figure')).toHaveCount(1);
   await expect(page.locator('.pencil-stage')).toHaveCount(3);
-  await expect(page.locator('.pencil-figure figcaption')).toBeVisible();
+  await expect(page.locator('.pencil-stage p').first()).toBeVisible();
   expect(await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length)).toBe(0);
  }
 });

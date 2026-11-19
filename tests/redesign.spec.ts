@@ -29,7 +29,7 @@ test('both comparison screens are visible without javascript and ordered before 
    const left=await images.nth(0).boundingBox(), right=await images.nth(1).boundingBox();
    if(width>760){expect(left!.x+left!.width).toBeLessThan(right!.x);expect(Math.abs(left!.y-right!.y)).toBeLessThan(2);}
    else expect(left!.y+left!.height).toBeLessThan(right!.y);
-   await expect(comparison).toContainText('멈춤 3시간 2분과 기록 없음 3시간 30분');
+   await expect(comparison).toContainText('정지와 기록 누락을 나눠 표시');
    await expect(comparison.locator('details')).toHaveCount(0);
   }
  }
@@ -77,7 +77,7 @@ test('DB FleetOps has one compact representative screenshot', async ({ page }) =
   await page.goto(`${base}projects/db-fleet-ops/`);
   const figure = page.locator('main figure');
   await expect(figure).toHaveCount(1);
-  const image = figure.getByRole('img', { name: /대기 세션 2267/ });
+  const image = figure.getByRole('img', { name: /잠금 대기 세션/ });
   await expect(image).toBeVisible();
   expect((await image.boundingBox())!.height).toBeLessThanOrEqual(340);
   await expect(figure.getByRole('link', { name: '화면 크게 보기' })).toHaveAttribute('href', /lock-wait.*\.jpg$/);

@@ -5,7 +5,7 @@ test('reading works without javascript', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto(base);
   await page.locator('[data-project="speaktext"]').getByRole('link', { name: '사례 읽기' }).click();
-  await expect(page.getByRole('heading', { name: 'LLM 오류를 보완하는 작가 검토·수정 기능 도입', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '색으로 틀린 대사를 찾고 한 번에 수정', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: '이메일로 연락하기', exact: true })).toHaveAttribute('href', 'mailto:seokjin.han010@gmail.com');
   await context.close();
 });
@@ -36,9 +36,9 @@ test('reduced motion disables smooth scrolling', async ({ page }) => {
 test('failed images retain context and source links', async ({ page }) => {
   await page.route('**/*.{webp,png,avif}', route=>route.abort());
   await page.goto(`${base}projects/forgesync/`);
-  await expect(page.locator('.forge-comparison')).toContainText('멈춤 3시간 2분과 기록 없음 3시간 30분');
+  await expect(page.locator('.forge-comparison')).toContainText('정지와 기록 누락을 나눠 표시');
   await expect(page.locator('.case-sources').getByRole('link',{name:'저장소'})).toHaveAttribute('href','https://github.com/hsjni0110/forge-sync');
-  await expect(page.getByRole('heading',{name:'설비 1대·하루 기록의 검증 한계',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'검증 범위',exact:true})).toBeVisible();
 });
 test('404 offers a working way home', async ({ page }) => {
   await page.goto(`${base}404.html`);
@@ -62,5 +62,5 @@ test('mobile navigation has full touch targets', async ({ page }) => {
 test('case opens directly into the article without repeated summary', async ({ page }) => {
   await page.goto(`${base}projects/speaktext/`);
   await expect(page.locator('.case-summary, .case-meta, .case-description, .case-toc')).toHaveCount(0);
-  await expect(page.locator('.case-body .prose > h2').first()).toHaveText('원문을 나눠 처리할 때 같은 인물의 연결 유지');
+  await expect(page.locator('.case-body .prose > h2').first()).toHaveText('한 인물이 여러 이름으로 등장해도 같은 ID로 유지');
 });

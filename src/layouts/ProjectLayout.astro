@@ -29,7 +29,7 @@ const related = (await getCollection('projects')).filter(x => x.id !== project.i
           <Figure {...p.hero} sourceUrl={fleet ? undefined : p.hero.sourceUrl || p.sources[0]?.url} eager />
         </div>
       )}
-      {project.id==='forgesync' && <><ul class="case-comparison-intro copy-list"><li>가장 오래 멈춘 시간 요약과 조사 구간 바로가기 구현</li><li>설비 정지와 데이터가 끊긴 시간의 집계 분리</li></ul><ForgeComparison /></>}
+      {project.id==='forgesync' && <ForgeComparison />}
     </header>
     <div class="case-body shell">
       <div class="prose">{!fleet && <PencilFigure kind={project.id as 'speaktext'|'forgesync'|'reservation-system'} />}<slot />
@@ -42,6 +42,5 @@ const related = (await getCollection('projects')).filter(x => x.id !== project.i
 </SiteLayout>
 
 <style>
-.case-comparison-intro{font-size:17px;line-height:1.9;max-width:800px;margin-top:24px;color:var(--muted)}
 .fleet-hero { width: min(100%, 570px, 73svh); margin-inline: auto; }
 </style>

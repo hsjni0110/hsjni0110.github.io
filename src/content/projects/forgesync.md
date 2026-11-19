@@ -13,60 +13,32 @@ summary: {"problem": "기록 누락의 정지 집계와 센서 편차의 과도�
 sources: [{"label": "저장소", "url": "https://github.com/hsjni0110/forge-sync"}, {"label": "분석 판정 정책", "url": "https://github.com/hsjni0110/forge-sync/blob/main/apps/factory-api/src/main/java/com/forgesync/factoryapi/processanalytics/domain/AnomalyAssessmentPolicy.java"}]
 ---
 
-## 공개 CNC 기록으로 정지 구간을 조사하는 도구
+ForgeSync는 CNC 설비가 가장 오래 멈춘 구간을 찾아 원본 기록까지 확인하는 도구입니다. NIST가 공개한 설비 한 대의 기록 약 13시간 47분을 사용했습니다.
 
-- 설비가 멈추거나 가공 시간이 달라진 구간을 찾고 당시 상태·원본 기록을 조회하는 도구 구현
-- 제조지능화 과정과 자료 조사를 바탕으로 조사 흐름을 가정한 개인 프로젝트
-- NIST 공개 CNC 설비 1대의 약 13시간 47분 관측 기록 사용
+## 기록이 끊긴 시간을 정지 시간에서 분리
 
-## 설비 기록 재생과 최신 상태 구성
+이전 화면의 정지 시간은 6시간 33분이었습니다. 이 숫자만 보면 설비가 그 시간 내내 멈춘 것처럼 보입니다. 기록이 없는 시간을 따로 분류하자 **멈춤 3시간 2분과 기록 없음 3시간 30분**을 구분해서 보여 줄 수 있었습니다.
 
-- RPM·이송 속도·부하·축 위치 등 약 11만 6천 건의 CNC 관측 기록을 공통 형식으로 정규화
-- Python 재생·게이트웨이 → MQTT QoS 1 → Spring Boot Inbox → 상태 스냅샷 → REST·WebSocket → React 2D·3D 화면 연결
-- DB 고유 제약과 트랜잭션으로 중복 반영 방지, 발생 시각·재생 시각·수신 순서를 구분해 과거 값의 최신 상태 덮어쓰기 방지
-- 결측과 실제 0, 최신 값과 오래된 값 구분 및 좌표 근거가 없는 회전축의 표시 제한
+정지를 조사할 때는 어느 구간을 볼지부터 정해야 합니다. 화면 첫 줄에 가장 길게 멈춘 구간을 표시하고, 버튼을 누르면 그 구간의 운전 모드와 경고, 측정값을 같은 시간축에서 볼 수 있게 했습니다. 경고와 정지가 같은 시점에 발생해도 경고를 정지 원인으로 단정하지 않았습니다.
 
-## 기록 누락과 설비 정지의 분리
+![선택한 정지 구간에서 운전 상태와 측정 기록을 확인하는 화면](../../assets/projects/forgesync/detail.webp)
 
-- 기록이 끊긴 시간은 정지 시간에서 제외하고 별도 표시
-- 알람과 정지가 같은 시점에 기록돼도 인과관계의 근거 없이 알람을 정지 원인으로 분류하지 않음
-- 품질 원천 데이터가 없는 항목은 불량률·종합 효율 산출에서 제외
+[상세 화면 크게 보기](../../images/forgesync-detail.webp) · [3D 화면 크게 보기](../../images/forgesync-factory.webp)
 
-## 센서 최대 편차 대신 가공 시간 중심 판정
+## 가공 시간으로 조사할 구간을 고름
 
-- 초기 방식의 문제: 평소 변동 폭이 작은 센서의 미세한 편차가 높은 점수를 만들고, 최대 편차 하나가 전체 판정을 좌우
-- 약 122개 가공 구간에서 가공 시간 차이를 대표 기준으로 조정하고, 센서값과 원본 기록을 참고 근거로 제공
+초기 판정에서는 센서 편차 중 가장 큰 값이 결과를 좌우했습니다. 평소 움직임이 거의 없는 센서는 조금만 바뀌어도 상대적으로 큰 편차가 나왔습니다. 약 122개 가공 구간에서 가공 시간 차이를 우선 보여 주고, 센서값은 해당 구간을 조사할 때 참고하도록 바꿨습니다. [판정 코드](https://github.com/hsjni0110/forge-sync/blob/main/apps/factory-api/src/main/java/com/forgesync/factoryapi/processanalytics/domain/AnomalyAssessmentPolicy.java)
 
-## 가장 긴 멈춤 구간을 첫 문장과 바로가기 버튼으로 안내
+## 같은 기록을 다시 받아도 한 번만 반영
 
-- 첫 문장에서 가장 오래 멈춘 시간 안내, 바로가기 버튼으로 해당 구간 이동
-- 선택한 구간의 운전 모드·경고·측정 기록을 같은 시간축에서 조회
+약 11만 6천 건의 관측 기록을 공통 형식으로 바꾸고, MQTT QoS 1로 전송했습니다. 재전송된 기록은 Spring Boot의 Inbox에서 DB 고유 제약과 트랜잭션으로 걸러냈습니다. 발생 시각과 수신 순서를 구분해 늦게 도착한 과거 값이 최신 상태를 덮지 않도록 했고, 상태를 REST와 WebSocket으로 React 화면에 전달했습니다.
 
-![선택한 정지 구간을 확대해 같은 시점의 사실을 보여주는 화면](../../assets/projects/forgesync/detail.webp)
+<h2 id="ai-workflow">코딩 에이전트와 작업 기준을 공유하는 방법</h2>
 
-- 선택 구간의 상태와 측정 기록 확인 · [화면 크게 보기](../../images/forgesync-detail.webp)
+에이전트가 시간 필드나 중복 처리 규칙을 작업마다 다르게 해석하면 화면 집계도 달라집니다. [AGENTS.md](https://github.com/hsjni0110/forge-sync/blob/main/AGENTS.md)에 원본 보존과 시간 필드 규칙을 적고, 사용자 동작 단위로 테스트를 먼저 작성했습니다. 작업은 RED–GREEN–REFACTOR 순서로 진행했습니다.
 
-![해당 시점의 측정값과 3D 설비 모형을 함께 보여주는 공장 보기](../../assets/projects/forgesync/factory.webp)
+[통합 검증 명령](https://github.com/hsjni0110/forge-sync/blob/main/scripts/verify)은 Python·Java·웹 검사와 빌드를 묶습니다. Docker가 필요한 통합 검사와 실행 여부는 [검증 장부](https://github.com/hsjni0110/forge-sync/blob/main/docs/verification-ledger.md)에 기록했습니다.
 
-- 공개 데이터에서 가져온 측정 기록과 시각화용으로 구성한 3D 배치·설비 모형의 출처 구분 · [화면 크게 보기](../../images/forgesync-factory.webp)
+## 검증 범위
 
-<h2 id="ai-workflow">AI 코딩 에이전트의 작업 기준과 검증 절차</h2>
-
-- [AGENTS.md](https://github.com/hsjni0110/forge-sync/blob/main/AGENTS.md)에 제품 요구사항, 설계 결정 기록, 도메인 용어·데이터 계약, 작업 단계와 테스트의 우선순위 명시
-- 기술 계층별 분할 대신 사용자 동작과 인수 조건으로 작업을 나누고 RED–GREEN–REFACTOR 적용
-- 원본 보존·출처 추적·시간 필드 구분·중복 수신 처리 규칙을 명시하고, 문서와 코드의 충돌은 설계 결정 후보와 검증 장부에 기록
-- [통합 검증 명령](https://github.com/hsjni0110/forge-sync/blob/main/scripts/verify)으로 Python·Java·웹 검사와 빌드 연결
-- Docker가 필요한 MQTT 수신·DB 트랜잭션·동시 Inbox·브라우저 흐름은 별도 검사로 분리하고 미실행 항목을 [검증 장부](https://github.com/hsjni0110/forge-sync/blob/main/docs/verification-ledger.md)에서 구분
-- 관련 글: [Context Engineering 활용 방안](https://velog.io/@hsjni0110/나의-Context-Engineering-활용-방안)
-
-## 판정 규칙과 기록 전달 검증
-
-- 가공 시간과 센서값의 역할을 구분하는 판정 코드·테스트 작성
-- 기록 전달 과정의 중복과 순서 뒤바뀜을 다루는 설계·평가 기록 작성
-- 실제 정상·불량 정답이 없어 탐지 정확도 개선은 미검증
-
-## 설비 1대·하루 기록의 검증 한계
-
-- 여러 설비·기간에 대한 판정 기준의 일반화와 현장 엔지니어 대상 사용성 미검증
-- 가공 시간 변화만으로 고장·불량 판별 불가
-- 추가 검증: 현장 작업 기록과 분석 구간 대조, 엔지니어의 구간 탐색·기록 확인 과정 관찰
+설비 한 대의 공개 기록으로 구간 분류와 원본 조회를 확인했습니다. 실제 정상·불량을 구분한 정답 데이터가 없어 판정 정확도는 측정하지 못했습니다.

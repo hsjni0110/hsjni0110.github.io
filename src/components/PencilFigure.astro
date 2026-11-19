@@ -3,9 +3,9 @@ interface Props { kind?:'batch'|'speaktext'|'forgesync'|'reservation-system' }
 const {kind='batch'}=Astro.props;
 const configs={
  batch:{labels:['분산 원본','임시 테이블','분산 대상'],caption:'임시 테이블을 거치는 재분배 경로를 분산 대상 테이블 직접 적재로 변경',icons:['database','paper','database']},
- speaktext:{labels:['발화자 색 구분','수정할 대사 선택','발화자 일괄 변경'],caption:'발화자별 색 구분 및 잘못 연결된 대사의 일괄 수정 화면·API 구현',icons:['voices','select','edit']},
- forgesync:{labels:['작업·멈춤·기록 없음','조사할 구간 선택','당시 원본 조회'],caption:'설비 정지와 기록 누락 분리, 선택 구간의 원본 기록 조회',icons:['timeline','search','paper']},
- 'reservation-system':{labels:['좌석 선점','결제 대기','미결제 5분 후 해제'],caption:'결제 중 좌석 선점, 미결제 예약의 5분 만료와 좌석 해제',icons:['seat','lock','clock']},
+ speaktext:{labels:['발화자 색 구분','수정할 대사 선택','발화자 일괄 변경'],icons:['voices','select','edit']},
+ forgesync:{labels:['작업·멈춤·기록 없음','조사할 구간 선택','당시 원본 조회'],icons:['timeline','search','paper']},
+ 'reservation-system':{labels:['좌석 선점','결제 대기','미결제 5분 후 해제'],icons:['seat','lock','clock']},
 };
 const config=configs[kind];
 const paths:Record<string,string[]>={
@@ -33,7 +33,7 @@ const paths:Record<string,string[]>={
     </div>)}
   </div>
   {kind==='batch'&&<div class="pencil-bypass"><span>변경 후 직접 적재</span><svg viewBox="0 0 480 40" fill="none" aria-hidden="true"><path class="pencil-stroke" pathLength="100" d="M13 8C67 36 383 36 458 9M445 8 461 8 454 24" /></svg></div>}
-  <figcaption>{config.caption}</figcaption>
+  {kind === 'batch' && <figcaption>{configs.batch.caption}</figcaption>}
 </figure>
 <script>
 const figures=document.querySelectorAll<HTMLElement>('[data-pencil]');
