@@ -20,9 +20,13 @@ test('homepage introduces the developer and orders the main cases', async ({ pag
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('한석진입니다.');
   expect(await page.locator('[data-project]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-project')))).toEqual(['db-fleet-ops', 'speaktext', 'forgesync']);
   await page.locator('[data-project="db-fleet-ops"]').getByRole('link', { name: '사례 읽기' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('MySQL 쓰기 지연 진단과 백업 복원 검증');
-  await expect(page.getByRole('row', { name: /잠금 획득 전 180ms 지연/ })).toContainText('220.86ms');
-  await expect(page.getByRole('link', { name: '시점 복구 스크립트' })).toHaveAttribute('href', /mysql-pitr-rehearsal\.py#L54-L81$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('MySQL 쿼리 지연 진단과 시점 복구 검증');
+  await expect(page.getByRole('row', { name: /음수 주문 금액/ })).toContainText('1건');
+  const prose = page.locator('.case-body .prose');
+  await expect(prose).not.toContainText('**');
+  await expect(prose.locator('strong')).toContainText(['차단 세션 분석', '차단 세션 SQL 이력', 'PRIMARY 구성 보기', '개선 전후 비교']);
+  await expect(prose.locator('a[href*="github.com"]')).toHaveCount(0);
+  await expect(prose.getByRole('heading', { name: '운영 콘솔을 활용한 쿼리 지연 원인 분석' })).toBeVisible();
 });
 test('approved PDF, fonts and project images load from the configured base', async ({ page, request }) => {
   const pdf = await request.get(`${base}resume.pdf`);
