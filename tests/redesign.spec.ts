@@ -39,6 +39,8 @@ test('both comparison screens are visible without javascript and ordered before 
 test('education is visible before cases in two desktop columns and one mobile column', async ({page})=>{
  for(const width of [390,1440]){
   await page.setViewportSize({width,height:900});await page.goto(base);
+  await expect(page.locator('#about img')).toHaveCount(0);
+  await expect(page.locator('#about .about-copy')).toHaveText('학력·교육·활동');
   const cards=page.locator('.credential');
   await expect(cards).toHaveCount(4);
   await expect(page.locator('.credentials details')).toHaveCount(0);

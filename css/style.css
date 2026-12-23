@@ -3121,21 +3121,6 @@ form[hidden] {
 .to-top:hover {
   transform: translateY(-3px);
 }
-.bio {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  color: var(--muted);
-}
-.bio p {
-  flex: 1 1 240px;
-  max-width: 640px;
-}
-.bio img {
-  border-radius: 50%;
-  object-fit: cover;
-}
 .skills {
   display: grid;
   gap: 16px;
