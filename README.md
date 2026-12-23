@@ -15,11 +15,10 @@ VS Code에서 저장소 최상위 폴더를 열고 권장 확장 Live Server를 
 ## 구조와 동작
 
 - `index.html`은 주요 메뉴를 nav에, 주제별 내용을 section에, 독립적으로 읽을 수 있는 경험과 사례를 article에 담습니다. `projects/*/index.html`에 상세 본문이 있어 JavaScript 없이도 읽을 수 있습니다.
-- `css/style.css`는 한 줄에 정렬하는 메뉴에 Flexbox를, 화면 너비에 맞춰 열 수가 바뀌는 저장소 카드에 Grid를 씁니다. 주요 분기점은 768px과 1024px입니다. 사진과 화면 자료는 `images/`, Pretendard는 `fonts/`에 있습니다.
+- `css/style.css`는 한 줄에 정렬하는 메뉴에 Flexbox를, 프로젝트 소개와 기술 글 배치에 Grid를 씁니다. 주요 분기점은 768px과 1024px입니다. 사진과 화면 자료는 `images/`, Pretendard는 `fonts/`에 있습니다.
 - `js/main.js`에서 querySelector로 찾은 버튼에 addEventListener로 클릭을 연결합니다. 테마가 바뀌면 html의 data-theme와 버튼의 aria-pressed를 갱신하고 localStorage의 theme 키에 저장합니다.
 - 60px부터 헤더 배경이 바뀌고 300px부터 맨 위로 가는 버튼이 나타납니다. Intersection Observer는 요소가 20% 보이면 한 번만 애니메이션을 실행합니다. 동작 줄이기 설정을 존중하며 `js/character.js`에서 캐릭터 재생과 정지를 관리합니다.
-- `js/home.js`는 fetch와 async/await로 [공개 저장소](https://api.github.com/users/hsjni0110/repos?sort=updated&per_page=30)를 조회합니다. 최근 갱신된 30개에서 fork와 공개 목록에서 제외한 사례를 filter로 거르고 최대 6개를 표시합니다. map으로 각 저장소의 이름, 설명, 언어를 구조분해해 카드로 바꿉니다. 요청 중, 결과 없음, 실패 및 재시도 화면을 구분합니다.
-- 문의 폼은 input과 submit 시 필수값과 이메일 형식을 확인합니다. 오류는 해당 필드 아래에 표시합니다. 검증에 성공하면 완료 메시지만 표시합니다. 폼은 이메일을 발송하거나 입력 내용을 서버에 전송하지 않습니다.
+- `js/home.js`는 문의 폼의 input과 submit 시 필수값과 이메일 형식을 확인합니다. 오류는 해당 필드 아래에 표시합니다. 검증에 성공하면 완료 메시지만 표시합니다. 폼은 이메일을 발송하거나 입력 내용을 서버에 전송하지 않습니다.
 
 ## 검사와 배포
 
