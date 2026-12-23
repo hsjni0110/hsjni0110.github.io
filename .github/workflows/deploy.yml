@@ -15,16 +15,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      SITE_URL: https://hsjni0110.github.io
-      BASE_PATH: /
     steps:
       - uses: actions/checkout@v7
-      - name: Check, build and upload site
-        uses: withastro/action@v6
+      - name: Verify static files
+        run: npm run check
+      - uses: actions/upload-pages-artifact@v3
         with:
-          node-version: 24
-          build-cmd: npm run check && npm run build && node scripts/check-output.mjs
+          path: dist
 
   deploy:
     needs: build

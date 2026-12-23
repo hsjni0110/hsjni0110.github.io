@@ -25,7 +25,7 @@ test('both comparison screens are visible without javascript and ordered before 
    const images=comparison.locator('img');
    await expect(images.nth(0)).toBeVisible();
    await expect(images.nth(1)).toBeVisible();
-   for(const img of await images.all())expect(await img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
+   for(const img of await images.all())await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
    const left=await images.nth(0).boundingBox(), right=await images.nth(1).boundingBox();
    if(width>760){expect(left!.x+left!.width).toBeLessThan(right!.x);expect(Math.abs(left!.y-right!.y)).toBeLessThan(2);}
    else expect(left!.y+left!.height).toBeLessThan(right!.y);

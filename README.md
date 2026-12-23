@@ -1,49 +1,35 @@
 # 한석진 포트폴리오
 
-누구의 어떤 문제인지 먼저 이해하고, 상황에 맞는 해결책을 끝까지 만드는 개발자의 경험을 소개하는 한국어 정적 사이트입니다.
+[GitHub Pages에서 보기](https://hsjni0110.github.io/)
 
-## 로컬 확인
+백엔드 개발자 한석진의 실무 경험, 기술, 프로젝트 사례와 기술 글을 소개합니다. 메인과 상세 페이지 4개, 404 페이지 모두 HTML, CSS, JavaScript로 작성했습니다. 사이트를 열 때 패키지 설치나 빌드가 필요하지 않습니다.
 
-Node.js는 설치된 Astro 패키지의 engine 조건을 만족해야 합니다. 이 작업은 Node 24 환경에서 확인했습니다.
+![데스크톱에서 본 포트폴리오](docs/screenshots/home-1440.png)
+
+[태블릿 화면](docs/screenshots/home-768.png) · [모바일 화면](docs/screenshots/home-390.png)
+
+## 로컬 실행
+
+VS Code에서 저장소 최상위 폴더를 열고 권장 확장 Live Server를 설치합니다. 루트의 `index.html`을 우클릭해 **Open with Live Server**를 선택하면 [로컬 사이트](http://127.0.0.1:5500/)가 열립니다. 파일을 저장하면 브라우저가 갱신됩니다. 사이트 루트 기준으로 자산을 참조하므로 HTTP 서버로 열어 주세요.
+
+## 구조와 동작
+
+- `index.html`은 주요 메뉴를 nav에, 주제별 내용을 section에, 독립적으로 읽을 수 있는 경험과 사례를 article에 담습니다. `projects/*/index.html`에 상세 본문이 있어 JavaScript 없이도 읽을 수 있습니다.
+- `css/style.css`는 한 줄에 정렬하는 메뉴에 Flexbox를, 화면 너비에 맞춰 열 수가 바뀌는 저장소 카드에 Grid를 씁니다. 주요 분기점은 768px과 1024px입니다. 사진과 화면 자료는 `images/`, Pretendard는 `fonts/`에 있습니다.
+- `js/main.js`에서 querySelector로 찾은 버튼에 addEventListener로 클릭을 연결합니다. 테마가 바뀌면 html의 data-theme와 버튼의 aria-pressed를 갱신하고 localStorage의 theme 키에 저장합니다.
+- 60px부터 헤더 배경이 바뀌고 300px부터 맨 위로 가는 버튼이 나타납니다. Intersection Observer는 요소가 20% 보이면 한 번만 애니메이션을 실행합니다. 동작 줄이기 설정을 존중하며 `js/character.js`에서 캐릭터 재생과 정지를 관리합니다.
+- `js/home.js`는 fetch와 async/await로 [공개 저장소](https://api.github.com/users/hsjni0110/repos?sort=updated&per_page=30)를 조회합니다. 최근 갱신된 30개에서 fork와 공개 목록에서 제외한 사례를 filter로 거르고 최대 6개를 표시합니다. map으로 각 저장소의 이름, 설명, 언어를 구조분해해 카드로 바꿉니다. 요청 중, 결과 없음, 실패 및 재시도 화면을 구분합니다.
+- 문의 폼은 input과 submit 시 필수값과 이메일 형식을 확인합니다. 오류는 해당 필드 아래에 표시합니다. 검증에 성공하면 완료 메시지만 표시합니다. 폼은 이메일을 발송하거나 입력 내용을 서버에 전송하지 않습니다.
+
+## 검사와 배포
+
+Node.js 24, Python 3, Chrome이 설치된 환경에서 아래 명령으로 선택적 개발 도구를 설치하고 검사합니다. Playwright는 테스트에만 사용합니다.
 
 ```sh
 npm ci
-npm run dev -- --port 4322
-```
-
-브라우저에서 http://127.0.0.1:4322/ 를 엽니다. 서버는 로컬 주소에만 바인딩하며 외부에 배포하지 않습니다.
-
-완성된 정적 출력 확인:
-
-```sh
-npm run build
-npm run preview
-```
-
-미리보기 주소는 http://127.0.0.1:4321/ 입니다. 서버를 종료하려면 실행한 터미널에서 Ctrl+C를 누릅니다.
-
-## 검사
-
-```sh
-npx playwright install chromium
 npm run verify
 ```
 
-타입·콘텐츠 스키마, 정적 빌드, 로컬 참조·공개 파일·PDF 동일성, 브라우저 탐색·접근성 검사를 순서대로 실행합니다. 텍스트 검사만으로 모든 개인정보나 주장 정확성이 검증되는 것은 아니므로 공개 문안·시각 자료를 별도로 검수합니다.
+`npm run check`는 공개 파일만 dist에 복사하고 자바스크립트 문법, 링크, 이미지, 폰트와 승인된 이력서의 동일성을 확인합니다. 이력서를 갱신할 때는 `resume.pdf`와 `output/pdf/han-seokjin-resume.pdf`를 같은 파일로 교체합니다. 이전 생성 스크립트는 사용하지 않습니다.
 
-## 콘텐츠 수정
-
-- `src/content/projects/`: 네 사례의 본문과 메타, 메인 요약의 단일 출처
-- `src/data/profile.ts`: 공개 연락처·실무 경력·활동
-- `src/pages/index.astro`: 메인 구성
-- `src/styles/`: 색·타이포그래피·반응형 스타일
-
-사진과 실제 화면은 `src/assets/`에 선별 보관합니다. 취업 서류 원본이나 회사 내부 자료를 `public/`에 넣지 않습니다. 
-
-## 이력서 갱신
-
-새로 승인한 PDF 원본을 `public/resume.pdf`와 `output/pdf/han-seokjin-resume.pdf`에 같은 파일로 복사합니다. `npm run verify`가 두 파일의 SHA-256 일치를 확인합니다. `scripts/create-resume.py`는 이전 버전의 생성 스크립트로, 현재 공개 PDF 교체에는 사용하지 않습니다.
-
-## 배포
-
-`hsjni0110.github.io` 저장소의 main에 push하면 GitHub Actions가 검사 후 배포합니다. 최초 연결과 로컬 실행 방법은 [배포 안내](docs/deployment.md)에 있습니다. 원격 업로드는 아직 수행하지 않았습니다.
+main에 푸시하면 GitHub Actions가 검사 후 정적 파일을 배포합니다. [배포 안내](docs/deployment.md)

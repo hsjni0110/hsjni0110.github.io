@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SpeakText | 한석진 포트폴리오</title>
+    <meta name="description" content="발화자별 색 구분과 대사 편집 화면, 일괄 수정 API 구현" />
+    <meta name="theme-color" content="#EDF7F8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href="https://hsjni0110.github.io/projects/speaktext/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="SpeakText | 한석진 포트폴리오" />
+    <meta property="og:description" content="발화자별 색 구분과 대사 편집 화면, 일괄 수정 API 구현" />
+    <meta property="og:url" content="https://hsjni0110.github.io/projects/speaktext/" />
+    <meta property="og:image" content="https://hsjni0110.github.io/images/og.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script defer src="/js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="주요 메뉴">
+        <a class="wordmark" href="/" aria-label="한석진 홈">
+          한석진
+          <span>개발자</span>
+        </a>
+        <button
+          type="button"
+          hidden
+          class="menu-toggle"
+          aria-label="메뉴"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <span></span>
+        </button>
+        <div id="menu" class="nav-links">
+          <a href="/#hero">홈</a>
+          <a href="/#experience">실무 경험</a>
+          <a href="/#about">소개</a>
+          <a href="/#skills">기술</a>
+          <a href="/#cases">사례</a>
+          <a href="/#repositories">GitHub</a>
+          <a href="/#writing">기술 글</a>
+          <a href="/#contact">연락</a>
+        </div>
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle" aria-label="다크 모드" hidden>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path class="moon" d="M21 13A9 9 0 0 1 11 3a7 7 0 0 0 10 10Z"></path>
+              <g class="sun">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>
+              </g>
+            </svg>
+          </button>
+          <a class="nav-resume" href="/resume.pdf">
+            이력서 PDF
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </nav>
+      <div class="reading-progress" aria-hidden="true"></div>
+    </header>
+    <main id="main">
+      <article>
+        <header class="case-header shell">
+          <a class="back-link text-link" href="/#cases">
+            <span aria-hidden="true">←</span>
+            전체 사례로 돌아가기
+          </a>
+          <p class="case-project">
+            SpeakText
+            <span>팀 프로젝트 · 2025년</span>
+          </p>
+          <div class="case-title-art">
+            <h1>잘못 연결된 대사를 한 번에 고치는 편집 화면</h1>
+            <svg
+              class="sketch"
+              viewBox="0 0 120 100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M18 22h79v48H58L39 85V70H18V22Z"
+                fill="#F8E4D9"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linejoin="round"
+              ></path>
+              <path
+                d="M34 43v9m12-17v26m13-19v13m13-24v32m13-20v9"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              ></path>
+              <circle cx="102" cy="18" r="7" fill="#8CC7C8"></circle>
+            </svg>
+          </div>
+          <ul class="tech-tags" aria-label="사용 기술">
+            <li>Java</li>
+            <li>Spring Boot</li>
+            <li>LLM</li>
+          </ul>
+        </header>
+        <div class="case-body shell">
+          <div class="prose">
+            <figure class="pencil-figure" data-pencil>
+              <div class="pencil-stages">
+                <div class="pencil-stage">
+                  <svg viewBox="0 0 160 110" fill="none" aria-hidden="true" focusable="false">
+                    <path class="pencil-shade" d="M32 72 117 41M33 78 122 45M35 84 124 51"></path>
+                    <g class="pencil-ink">
+                      <path
+                        class="pencil-echo"
+                        d="M15 24 74 21 73 62 51 61 33 77 36 61 17 62 15 24Z"
+                        transform="translate(.8 -.6)"
+                      ></path>
+                      <path
+                        class="pencil-stroke"
+                        pathLength="100"
+                        d="M15 24 74 21 73 62 51 61 33 77 36 61 17 62 15 24Z"
+                      ></path>
+                      <path
+                        class="pencil-echo"
+                        d="M85 35 145 38 142 79 122 78 111 92 108 77 86 76 85 35Z"
+                        transform="translate(.8 -.6)"
+                      ></path>
+                      <path
+                        class="pencil-stroke"
+                        pathLength="100"
+                        d="M85 35 145 38 142 79 122 78 111 92 108 77 86 76 85 35Z"
+                      ></path>
+                      <path
+                        class="pencil-echo"
+                        d="M29 37 59 36M29 48 51 48M99 51 131 52M99 63 124 64"
+                        transform="translate(.8 -.6)"
+                      ></path>
+                      <path
+                        class="pencil-stroke"
+                        pathLength="100"
+                        d="M29 37 59 36M29 48 51 48M99 51 131 52M99 63 124 64"
+                      ></path>
+                    </g>
+                  </svg>
+                  <p>발화자 색 구분</p>
+                  <svg class="pencil-arrow" viewBox="0 0 55 30" fill="none" aria-hidden="true">
+                    <path class="pencil-stroke" pathLength="100" d="M4 18Q23 8 47 14M36 5 48 14 37 24"></path>
+                  </svg>
+                </div>
+                <div class="pencil-stage">
+                  <svg viewBox="0 0 160 110" fill="none" aria-hidden="true" focusable="false">
+                    <path
+                      class="pencil-shade"
+                      d="M35 65 125 32M35 71 126 38M36 77 125 44M39 82 127 50"
+                    ></path>
+                    <g class="pencil-ink">
+                      <path
+                        class="pencil-echo"
+                        d="M25 22 138 20M26 46 134 48M24 75 137 72"
+                        transform="translate(.8 -.6)"
+                      ></path>
+                      <path
+                        class="pencil-stroke"
+                        pathLength="100"
+                        d="M25 22 138 20M26 46 134 48M24 75 137 72"
+                      ></path>
+                      <path
+                        class="pencil-echo"
+                        d="M12 41 151 40 150 56 10 59 12 41Z"
+                        transform="translate(.8 -.6)"
+                      ></path>
+                      <path
+                        class="pencil-stroke"
+                        pathLength="100"
+                        d="M12 41 151 40 150 56 10 59 12 41Z"
+                      ></path>
+                      <path
+                        class="pencil-echo"
+                        d="M12 66 148 64 151 85 10 84 12 66Z"
+                        transform="translate(.8 -.6)"
+                      ></path>
+                      <path
+                        class="pencil-stroke"
+                        pathLength="100"
+                        d="M12 66 148 64 151 85 10 84 12 66Z"
+                      ></path>
+                    </g>
+                  </svg>
+                  <p>수정할 대사 선택</p>
+                  <svg class="pencil-arrow" viewBox="0 0 55 30" fill="none" aria-hidden="true">
+                    <path class="pencil-stroke" pathLength="100" d="M4 18Q23 8 47 14M36 5 48 14 37 24"></path>
+                  </svg>
+                </div>
+                <div class="pencil-stage">
+                  <svg viewBox="0 0 160 110" fill="none" aria-hidden="true" focusable="false">
+                    <path class="pencil-shade" d="M32 72 117 41M33 78 122 45M35 84 124 51"></path>
+                    <g class="pencil-ink">
+                      <path
+                        class="pencil-echo"
+                        d="M34 19 113 22 115 88 32 88 34 19Z"
+                        transform="translate(.8 -.6)"
+                      ></path>
+                      <path
+                        class="pencil-stroke"
+                        pathLength="100"
+                        d="M34 19 113 22 115 88 32 88 34 19Z"
+                      ></path>
+                      <path
+                        class="pencil-echo"
+                        d="M57 66 113 12 127 26 71 78 52 82 57 66Z"
+                        transform="translate(.8 -.6)"
+                      ></path>
+                      <path
+                        class="pencil-stroke"
+                        pathLength="100"
+                        d="M57 66 113 12 127 26 71 78 52 82 57 66Z"
+                      ></path>
+                      <path
+                        class="pencil-echo"
+                        d="M105 22 117 34M54 47 78 48"
+                        transform="translate(.8 -.6)"
+                      ></path>
+                      <path class="pencil-stroke" pathLength="100" d="M105 22 117 34M54 47 78 48"></path>
+                    </g>
+                  </svg>
+                  <p>발화자 일괄 변경</p>
+                </div>
+              </div>
+            </figure>
+            <p>
+              SpeakText는 소설 속 인물마다 다른 목소리로 대사를 읽어 주는 서비스입니다. 생성된 음성을 팀에서
+              함께 듣다가 다른 인물의 목소리로 대사를 읽는 오류를 발견했습니다. 작가가 잘못 연결된 대사를 찾고
+              발화자를 한꺼번에 고칠 수 있도록 편집 화면과 API를 만들었습니다.
+            </p>
+            <h2 id="한-인물이-여러-이름으로-등장해도-같은-id로-유지">
+              한 인물이 여러 이름으로 등장해도 같은 ID로 유지
+            </h2>
+            <p>
+              소설을 나눠 처리하면 앞 구간의 ‘민수’가 다음 구간에서는 ‘선배’로만 불릴 수 있습니다. 두 구간에서
+              인물을 따로 생성하면 같은 사람이 다른 목소리로 읽힐 수 있습니다. 이전 구간의 인물 정보를 다음
+              생성에 전달하고, 이름이나 호칭이 바뀌어도 같은 인물 ID에 연결하도록 했습니다.
+            </p>
+            <h2 id="색으로-틀린-대사를-찾고-한-번에-수정">색으로 틀린 대사를 찾고 한 번에 수정</h2>
+            <p>
+              인물 정보를 넘겨도 대사가 엉뚱한 인물에게 연결되는 경우가 있었습니다. 인물마다 다른 색을 쓰면 한
+              사람이 말하는 구간에 다른 색이 섞였을 때 바로 살펴볼 수 있습니다. 수정할 대사를 여러 줄 선택해
+              발화자를 한 번에 변경하도록 했습니다.
+            </p>
+            <p>
+              팀에서 직접 써 본 결과, 틀린 대사를 찾고 한꺼번에 고치기 편해졌다는 피드백을 받았습니다. 실제
+              작가 대상 사용성 시험과 수정 시간 측정은 진행하지 않았습니다.
+            </p>
+            <section class="case-sources">
+              <h2 id="sources">코드·문서</h2>
+              <ul>
+                <li>
+                  <a href="https://github.com/SpeakText/backend">
+                    Backend 저장소
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </article>
+      <section class="related-section soft">
+        <div class="shell">
+          <h2>다른 프로젝트</h2>
+          <div class="more-list">
+            <a class="more-link" href="/projects/db-fleet-ops/">
+              <h3>DB FleetOps</h3>
+              <p>느린 SQL의 원인을 추적하고 복구한 데이터의 정합성을 자동으로 검사하는 운영 콘솔</p>
+              <span>사례 읽기 →</span>
+            </a>
+            <a class="more-link" href="/projects/forgesync/">
+              <h3>ForgeSync</h3>
+              <p>설비의 작업·멈춤·기록 누락을 구분하고, 선택 구간의 원본 기록을 확인하는 디지털 트윈</p>
+              <span>사례 읽기 →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="case-contact shell">
+        <h2>채용·협업 문의</h2>
+        <div class="contact-links">
+          <a class="button primary" href="mailto:seokjin.han010@gmail.com">
+            이메일로 연락하기
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="/resume.pdf">
+            이력서 PDF
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="https://github.com/hsjni0110">
+            GitHub
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="https://velog.io/@hsjni0110/posts">
+            Velog
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="wordmark" href="/">© 한석진</a>
+        <a href="https://github.com/hsjni0110">GitHub</a>
+        <a href="https://velog.io/@hsjni0110/posts">Velog</a>
+        <a href="mailto:seokjin.han010@gmail.com">seokjin.han010@gmail.com</a>
+      </div>
+    </footer>
+    <button type="button" hidden class="to-top" aria-label="맨 위로">↑</button>
+  </body>
+</html>

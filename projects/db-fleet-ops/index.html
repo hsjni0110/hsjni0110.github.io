@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DB FleetOps | 한석진 포트폴리오</title>
+    <meta
+      name="description"
+      content="느린 SQL의 원인을 추적하고 복구한 데이터의 정합성을 자동으로 검사하는 운영 콘솔"
+    />
+    <meta name="theme-color" content="#EDF7F8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href="https://hsjni0110.github.io/projects/db-fleet-ops/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="DB FleetOps | 한석진 포트폴리오" />
+    <meta
+      property="og:description"
+      content="느린 SQL의 원인을 추적하고 복구한 데이터의 정합성을 자동으로 검사하는 운영 콘솔"
+    />
+    <meta property="og:url" content="https://hsjni0110.github.io/projects/db-fleet-ops/" />
+    <meta property="og:image" content="https://hsjni0110.github.io/images/og.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script defer src="/js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="주요 메뉴">
+        <a class="wordmark" href="/" aria-label="한석진 홈">
+          한석진
+          <span>개발자</span>
+        </a>
+        <button
+          type="button"
+          hidden
+          class="menu-toggle"
+          aria-label="메뉴"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <span></span>
+        </button>
+        <div id="menu" class="nav-links">
+          <a href="/#hero">홈</a>
+          <a href="/#experience">실무 경험</a>
+          <a href="/#about">소개</a>
+          <a href="/#skills">기술</a>
+          <a href="/#cases">사례</a>
+          <a href="/#repositories">GitHub</a>
+          <a href="/#writing">기술 글</a>
+          <a href="/#contact">연락</a>
+        </div>
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle" aria-label="다크 모드" hidden>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path class="moon" d="M21 13A9 9 0 0 1 11 3a7 7 0 0 0 10 10Z"></path>
+              <g class="sun">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>
+              </g>
+            </svg>
+          </button>
+          <a class="nav-resume" href="/resume.pdf">
+            이력서 PDF
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </nav>
+      <div class="reading-progress" aria-hidden="true"></div>
+    </header>
+    <main id="main">
+      <article>
+        <header class="case-header shell">
+          <a class="back-link text-link" href="/#cases">
+            <span aria-hidden="true">←</span>
+            전체 사례로 돌아가기
+          </a>
+          <p class="case-project">
+            DB FleetOps
+            <span>개인 프로젝트 · 2026년</span>
+          </p>
+          <div class="case-title-art">
+            <h1>MySQL 쿼리 지연 진단과 시점 복구 검증</h1>
+            <svg
+              class="sketch"
+              viewBox="0 0 120 100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M18 36 58 17l43 20-42 20L18 36Z" fill="#B4DCDD"></path>
+              <path
+                d="m18 50 41 20 42-20M18 65l41 20 42-20M18 36l40-19 43 20-42 20-41-21Z"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+              <path d="m92 13 3-8m9 16 8-2" stroke="#D98168" stroke-width="3" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <ul class="tech-tags" aria-label="사용 기술">
+            <li>MySQL</li>
+            <li>Java</li>
+            <li>Spring Boot</li>
+            <li>Go</li>
+            <li>Vue 3</li>
+          </ul>
+          <div class="fleet-hero">
+            <figure class="project-figure">
+              <img
+                src="/images/lock-wait.webp"
+                srcset="
+                  /images/lock-wait-640.webp   640w,
+                  /images/lock-wait-1120.webp 1120w,
+                  /images/lock-wait-1600.webp 1600w
+                "
+                alt="잠금 대기 세션과 잠금을 가진 세션을 보여 주는 DB FleetOps 콘솔"
+                sizes="(max-width: 760px) calc(100vw - 40px), min(1120px, calc(100vw - 96px))"
+                loading="eager"
+                decoding="async"
+                width="2766"
+                height="1623"
+              />
+              <figcaption>
+                <a class="figure-source" href="/images/lock-wait.jpg">
+                  화면 크게 보기
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </figcaption>
+            </figure>
+          </div>
+        </header>
+        <div class="case-body shell">
+          <div class="prose">
+            <h2 id="운영-콘솔을-활용한-쿼리-지연-원인-분석">운영 콘솔을 활용한 쿼리 지연 원인 분석</h2>
+            <p>
+              쿠폰 한 건을 수정하는 데 25초가 걸렸습니다. 다른 요청이 같은 쿠폰을 먼저 수정하고 있었을까요?
+              아니면 쿠폰 한 건을 찾느라 테이블 전체를 읽었을까요?
+            </p>
+            <p>
+              SQL 편집기에서 원인을 찾으려면 잠금 상태를 조회하고, 세션 번호를 복사해 해당 세션의 SQL 이력을
+              다시 찾아봐야 합니다. 인덱스가 의심되면 실행계획과 테이블의 인덱스 목록도 따로 조회해야 합니다.
+            </p>
+            <p>
+              DB FleetOps에서는
+              <strong>‘Slow Query 분석’ 목록에서 조사할 쿼리를 클릭하면 됩니다.</strong>
+              화면을 옮겨도 선택한 쿼리와 조회 시점이 유지됩니다. 세션 번호를 옮겨 적거나 진단 SQL을 직접
+              작성할 필요가 없습니다.
+            </p>
+            <p>같은 쿠폰 테이블에서 두 상황을 따로 재현해 콘솔에서 원인을 찾아봤습니다.</p>
+            <h3 id="차단-세션의-sql-이력을-통한-잠금-대기-원인-확인">
+              차단 세션의 SQL 이력을 통한 잠금 대기 원인 확인
+            </h3>
+            <p>
+              실행 시간이 24.8초인 UPDATE를 선택하고
+              <strong>‘잠금 대기(Lock Wait)’ → ‘차단 세션 분석’</strong>
+              을 열었습니다. 같은 쿠폰을 먼저 수정한 세션이 보였습니다. 그런데 그 세션에서 실행 중인 SQL은
+              없었습니다.
+            </p>
+            <p>
+              <strong>‘차단 세션 SQL 이력’</strong>
+              을 펼쳐 보니 수정은 끝났지만 아직 커밋하지 않은 상태였습니다. 요청의 처리 순서를 보여 주는
+              <strong>Trace</strong>
+              에서 그 이유를 확인할 수 있었습니다. 첫 번째 요청은 외부 호출을 기다리는 약 24.8초 동안 잠금을
+              유지했습니다. 그 사이 같은 쿠폰을 수정하려던 다음 요청도 기다려야 했습니다.
+            </p>
+            <h3 id="실행계획과-검사-행-수를-통한-인덱스-부재-확인">
+              실행계획과 검사 행 수를 통한 인덱스 부재 확인
+            </h3>
+            <p>
+              다른 UPDATE의 실행 기록에는
+              <strong>변경 1행, 검사 10만 행</strong>
+              이 표시됐습니다.
+              <strong>‘실행계획’ → ‘PRIMARY 구성 보기’</strong>
+              를 열어 보니 쿠폰 번호(
+              <code>id</code>
+              )에만 인덱스가 있었습니다. 정작 쿼리는 소유자 번호(
+              <code>owner_id</code>
+              )로 쿠폰을 찾고 있어 기본 키 인덱스를 처음부터 끝까지 읽었습니다.
+            </p>
+            <p>
+              소유자 번호에 인덱스를 추가하고 같은 쿼리를 다시 실행했습니다. 콘솔의
+              <strong>‘개선 전후 비교’</strong>
+              에서 두 실행을 나란히 보니, 수정한 쿠폰은 한 건으로 같았고 검사한 행은
+              <strong>10만 행에서 1행</strong>
+              으로 줄었습니다.
+            </p>
+            <h2 id="시점-복구와-복구-데이터-정합성-검증">시점 복구와 복구 데이터 정합성 검증</h2>
+            <p>
+              주문 금액이 잘못 저장되면 운영자는 오류 직전의 값을 확인해야 합니다. 콘솔에서 복구 시각을
+              지정하면 Go Agent가
+              <strong>
+                별도 MySQL 인스턴스에 백업을 복원하고, 지정 시각까지 바이너리 로그를 재생한 뒤 검증 규칙을
+                자동으로 실행
+              </strong>
+              합니다.
+            </p>
+            <h3 id="주문-삭제-직전까지의-바이너리-로그-재생">주문 삭제 직전까지의 바이너리 로그 재생</h3>
+            <p>
+              주문 삭제를 재현한 실험에서는 백업 이후에 등록된 2·3번 주문을 살리고, 3번 주문을 지운 변경
+              직전에 재생을 멈췄습니다.
+            </p>
+            <p>
+              <img
+                alt="백업 이후 정상 등록된 2·3번 주문을 적용하고, 3번 주문 삭제 직전에 멈추는 시점 복구 흐름"
+                loading="lazy"
+                decoding="async"
+                width="620"
+                height="344"
+                src="/images/recovery-timeline.svg"
+              />
+            </p>
+            <p>
+              백업에 기록된 로그 위치에서 시작해 삭제 직전 위치를
+              <code>mysqlbinlog --stop-position</code>
+              으로 지정했습니다. 복구본에서 1~3번 주문의 ID와 값을 대조하고 삭제 이후 들어온 4번 주문이
+              제외됐는지 확인했습니다.
+            </p>
+            <h3 id="업무-규칙을-활용한-주문-금액-오류-검출">업무 규칙을 활용한 주문 금액 오류 검출</h3>
+            <p>
+              별도 검증 실험에서는 주문과 주문 상세가 각각 2행인 백업을 복원했습니다. 이 구간에는 백업 이후
+              재생할 거래가 없었습니다. 먼저 정상 복구본을 검사한 뒤,
+              <strong>복구본에서만 주문 한 건의 금액을 −1로 변경</strong>
+              하고 같은 검사를 다시 실행했습니다.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>검사 항목</th>
+                  <th style="text-align: right">최초 복구</th>
+                  <th style="text-align: right">금액 변경 후</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>주문 / 주문 상세</td>
+                  <td style="text-align: right">2행 / 2행</td>
+                  <td style="text-align: right">2행 / 2행</td>
+                </tr>
+                <tr>
+                  <td>테이블 무결성 검사</td>
+                  <td style="text-align: right">정상</td>
+                  <td style="text-align: right">정상</td>
+                </tr>
+                <tr>
+                  <td>음수 주문 금액</td>
+                  <td style="text-align: right">0건</td>
+                  <td style="text-align: right"><strong>1건</strong></td>
+                </tr>
+                <tr>
+                  <td>최종 판정</td>
+                  <td style="text-align: right">통과</td>
+                  <td style="text-align: right"><strong>데이터 불일치</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              오류를 찾아낸 규칙은
+              <code>SELECT COUNT(*) FROM orders WHERE amount &lt; 0</code>
+              입니다. 위반 건수가 0일 때만 통과하며 SQL 실행 오류는 별도로 표시합니다. 실패한 복구본의 이력을
+              보존하고 새 인스턴스에 같은 시점으로 다시 복구하자, 저장해 둔 규칙을 포함해 네 검사를 모두
+              통과했습니다.
+            </p>
+            <p>
+              이 실험에서 확인한 범위는 등록한 규칙에 따른 복구본의 정합성입니다. 원본 DB의 데이터 해시는 실험
+              전후 동일했고, 실제 서비스 연결은 전환하지 않았습니다.
+            </p>
+            <h2 id="백업-중-go-agent의-상태-보고와-실행권-관리">
+              백업 중 Go Agent의 상태 보고와 실행권 관리
+            </h2>
+            <p>
+              백업을 20초 지연시키자 Agent의 생존 신호 간격이 최대 21초까지 늘었습니다. 중앙 서버는 신호가
+              끊긴 동안 Agent가 백업 중인지 종료됐는지 알기 어렵습니다. Go에서 신호 전송을 별도 goroutine으로
+              나누자 최대 간격이 2초로 줄었고 백업도 완료됐습니다.
+            </p>
+            <p>
+              재시도 중에 앞선 백업 명령이 살아 있으면 두 시도가 같은 DB 자원을 씁니다. 실행권을 뜻하는
+              Lease가 끝나면 Go의
+              <code>context</code>
+              를 취소해
+              <code>exec.CommandContext</code>
+              로 실행한
+              <code>mysqldump</code>
+              까지 멈추게 했습니다. 주기적으로 신호를 보내면서 작업 단위로 외부 명령을 취소할 수 있다는 점이
+              Go를 고른 이유입니다.
+            </p>
+            <h2 id="백업-완료-보고-재전송-시-복원-작업-중복-방지">
+              백업 완료 보고 재전송 시 복원 작업 중복 방지
+            </h2>
+            <p>
+              서버가 백업 완료를 기록한 다음 응답이 끊기면 Agent는 결과가 저장됐는지 알 수 없습니다. 같은
+              보고를 다시 받았을 때 실행 시도 번호, 보고 ID, 성공·실패 유형, 내용 해시가 일치하면 저장한
+              결과를 반환하도록 했습니다. 첫 응답만 끊고 같은 보고를 다시 보낸 테스트에서 서버는 HTTP 200을
+              반환했고, 복원 검증 작업은 하나만 생성됐습니다.
+            </p>
+          </div>
+        </div>
+      </article>
+      <section class="related-section soft">
+        <div class="shell">
+          <h2>다른 프로젝트</h2>
+          <div class="more-list">
+            <a class="more-link" href="/projects/speaktext/">
+              <h3>SpeakText</h3>
+              <p>발화자별 색 구분과 대사 편집 화면, 일괄 수정 API 구현</p>
+              <span>사례 읽기 →</span>
+            </a>
+            <a class="more-link" href="/projects/forgesync/">
+              <h3>ForgeSync</h3>
+              <p>설비의 작업·멈춤·기록 누락을 구분하고, 선택 구간의 원본 기록을 확인하는 디지털 트윈</p>
+              <span>사례 읽기 →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="case-contact shell">
+        <h2>채용·협업 문의</h2>
+        <div class="contact-links">
+          <a class="button primary" href="mailto:seokjin.han010@gmail.com">
+            이메일로 연락하기
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="/resume.pdf">
+            이력서 PDF
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="https://github.com/hsjni0110">
+            GitHub
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="https://velog.io/@hsjni0110/posts">
+            Velog
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="wordmark" href="/">© 한석진</a>
+        <a href="https://github.com/hsjni0110">GitHub</a>
+        <a href="https://velog.io/@hsjni0110/posts">Velog</a>
+        <a href="mailto:seokjin.han010@gmail.com">seokjin.han010@gmail.com</a>
+      </div>
+    </footer>
+    <button type="button" hidden class="to-top" aria-label="맨 위로">↑</button>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+const repos = document.querySelector("#repos");
+const account = "hsjni0110";
+let projectState = { status: "loading", items: [] };
+
+function projectCard({ name, description, language }) {
+  const card = document.createElement("article");
+  card.className = "repo-card";
+  card.innerHTML = `<h3><a href="https://github.com/${account}/${encodeURIComponent(name)}"></a> ↗</h3>
+    <p></p><span></span>`;
+  card.querySelector("a").textContent = name;
+  card.querySelector("p").textContent = description || "GitHub에서 코드와 문서를 확인하세요.";
+  card.querySelector("span").textContent = language || "GitHub";
+  return card;
+}
+
+function renderProjects() {
+  const { status, items } = projectState;
+  repos.setAttribute("aria-busy", String(status === "loading"));
+  if (status === "loading") {
+    repos.textContent = "프로젝트 로딩 중…";
+  } else if (status === "error") {
+    repos.innerHTML =
+      '<div>프로젝트를 불러올 수 없습니다. <button class="button primary" type="button">재시도</button></div>';
+    repos.querySelector("button").addEventListener("click", loadProjects);
+  } else if (status === "empty") {
+    repos.textContent = "표시할 프로젝트가 없습니다.";
+  } else {
+    repos.replaceChildren(...items.map(projectCard));
+  }
+}
+
+async function loadProjects() {
+  projectState = { status: "loading", items: [] };
+  renderProjects();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(`https://api.github.com/users/${account}/repos?sort=updated&per_page=30`, {
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    const data = await response.json();
+    const items = data.filter(({ fork, name }) => !fork && name !== "shared-life").slice(0, 6);
+    projectState = { status: items.length ? "success" : "empty", items };
+  } catch {
+    projectState = { status: "error", items: [] };
+  } finally {
+    clearTimeout(timeout);
+    renderProjects();
+  }
+}
+loadProjects();
+
+const form = document.querySelector("#inquiry");
+const fields = [...form.querySelectorAll("input, textarea")];
+const feedback = form.querySelector('[role="status"]');
+const errors = {};
+form.hidden = false;
+
+function validate(field) {
+  const { id, value } = field;
+  let error = "";
+  if (!value.trim()) error = "필수 입력 항목입니다.";
+  else if (id === "email" && (field.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
+    error = "이메일 주소를 확인해 주세요.";
+  }
+  errors[id] = error;
+  field.setAttribute("aria-invalid", String(Boolean(errors[id])));
+  document.querySelector(`#${id}-error`).textContent = errors[id];
+}
+
+fields.forEach((field) =>
+  field.addEventListener("input", () => {
+    validate(field);
+    feedback.textContent = "입력값만 확인하며 이메일은 발송되지 않습니다.";
+  }),
+);
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  fields.forEach(validate);
+  const invalid = fields.find((field) => errors[field.id]);
+  if (invalid) {
+    invalid.focus();
+    return;
+  }
+  feedback.textContent = "입력 확인이 완료되었습니다. 이메일은 발송되지 않았습니다.";
+});

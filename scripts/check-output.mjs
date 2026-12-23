@@ -49,7 +49,7 @@ for (const [file,html] of htmls) {
     references++;
   }
 }
-// CSS is emitted under _astro; resolve each local font/image URL from its actual stylesheet.
+// Resolve font and image URLs relative to the stylesheet.
 for (const file of all.filter(p=>p.endsWith('.css'))) {
   const css=await readFile(file,'utf8');
   for(const m of css.matchAll(/url\(["']?([^\s)"']+)["']?\)/g)) {
@@ -58,16 +58,9 @@ for (const file of all.filter(p=>p.endsWith('.css'))) {
     assert(exists.has(target),`Missing CSS asset ${m[1]}`);
   }
 }
-assert(!process.env.SITE_URL || URL.canParse(process.env.SITE_URL));
-if(process.env.SITE_URL) {
-  assert(exists.has(join(root,'robots.txt')),'Missing robots.txt');
-  assert(exists.has(join(root,'sitemap-index.xml')),'Missing sitemap');
-  for(const [file,html] of htmls)assert(html.includes('rel="canonical"'),`Missing canonical ${file}`);
-} else {
-  assert(!exists.has(join(root,'robots.txt')),'Local preview should not emit robots');
-  assert(!exists.has(join(root,'sitemap-index.xml')),'Local preview should not emit sitemap');
-  for(const html of htmls.values())assert(!html.includes('rel="canonical"'),'Local preview should not invent canonical');
-}
+assert(exists.has(join(root,'robots.txt')),'Missing robots.txt');
+assert(exists.has(join(root,'sitemap-index.xml')),'Missing sitemap');
+for(const [file,html] of htmls)assert(html.includes('rel="canonical"'), `Missing canonical ${file}`);
 assert(!exists.has(join(root,'projects/shared-life/index.html')),'Withdrawn project emitted');
 for(const html of htmls.values()) {
   assert(!/shared-life|동시생활|끝났다|제 작업은 이런 질문|함께 일하는 사람으로서/.test(html),'Withdrawn copy emitted');

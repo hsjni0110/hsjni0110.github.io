@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>한석진 | 백엔드 개발자</title>
+    <meta
+      name="description"
+      content="백엔드 개발자 한석진. 배치 적재 개선, MySQL 복원 검증과 잠금 진단, 소설 음성 편집, 설비 기록 분석 프로젝트."
+    />
+    <meta name="theme-color" content="#EDF7F8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href="https://hsjni0110.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="한석진 | 백엔드 개발자" />
+    <meta
+      property="og:description"
+      content="백엔드 개발자 한석진. 배치 적재 개선, MySQL 복원 검증과 잠금 진단, 소설 음성 편집, 설비 기록 분석 프로젝트."
+    />
+    <meta property="og:url" content="https://hsjni0110.github.io/" />
+    <meta property="og:image" content="https://hsjni0110.github.io/images/og.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script defer src="/js/main.js"></script>
+    <script defer src="/js/character.js"></script>
+    <script defer src="/js/home.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="주요 메뉴">
+        <a class="wordmark" href="/" aria-label="한석진 홈">
+          한석진
+          <span>개발자</span>
+        </a>
+        <button
+          type="button"
+          hidden
+          class="menu-toggle"
+          aria-label="메뉴"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <span></span>
+        </button>
+        <div id="menu" class="nav-links">
+          <a href="/#hero">홈</a>
+          <a href="/#experience">실무 경험</a>
+          <a href="/#about">소개</a>
+          <a href="/#skills">기술</a>
+          <a href="/#cases">사례</a>
+          <a href="/#repositories">GitHub</a>
+          <a href="/#writing">기술 글</a>
+          <a href="/#contact">연락</a>
+        </div>
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle" aria-label="다크 모드" hidden>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path class="moon" d="M21 13A9 9 0 0 1 11 3a7 7 0 0 0 10 10Z"></path>
+              <g class="sun">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>
+              </g>
+            </svg>
+          </button>
+          <a class="nav-resume" href="/resume.pdf">
+            이력서 PDF
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </nav>
+      <div class="reading-progress" aria-hidden="true"></div>
+    </header>
+    <main id="main">
+      <section id="hero" class="portrait-hero" aria-labelledby="intro-title">
+        <div class="portrait-hero-inner shell">
+          <div class="portrait-intro">
+            <p class="portrait-eyebrow">안녕하세요. 개발자</p>
+            <h1 id="intro-title">
+              한석진<span aria-hidden="true">입니다.</span>
+            </h1>
+            <p class="portrait-specialty">
+              잘 돌아가는 코드보다,
+              <br />
+              잘 풀린 문제를 남기고 싶습니다.
+            </p>
+            <div class="portrait-actions">
+              <a class="portrait-primary" href="mailto:seokjin.han010@gmail.com">
+                이메일로 연락하기
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="portrait-art character-art">
+            <div class="character-player" data-playing="false" data-frame-count="4" data-loop-ms="4800">
+              <div
+                class="coding-sprite"
+                role="img"
+                aria-label="타이핑하다 책상을 가볍게 두드리고, 해결에 놀란 뒤 다시 몰입하는 한석진 캐릭터"
+              >
+                <div
+                  class="sprite-layer sprite-current"
+                  style="background-image: url(&quot;/images/coding-loop-four-transparent.png&quot;)"
+                ></div>
+              </div>
+              <button class="character-control" type="button" hidden>움직임 일시정지</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section experience-section" id="experience" aria-labelledby="work-title">
+        <div class="shell">
+          <div class="section-heading" data-reveal>
+            <span class="section-label">실무 경험</span>
+            <h2 id="work-title">서비스 개발·배치 개선</h2>
+          </div>
+          <div class="experience-list">
+            <article class="experience-row" data-reveal>
+              <div class="experience-company">
+                <span class="work-number">
+                  <svg
+                    class="sketch"
+                    viewBox="0 0 120 100"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect
+                      x="16"
+                      y="18"
+                      width="87"
+                      height="61"
+                      rx="7"
+                      fill="#C1E1DF"
+                      stroke="currentColor"
+                      stroke-width="3"
+                    ></rect>
+                    <path
+                      d="M29 60h12l8-18 13 28 10-21h17M47 89h26M60 80v9"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                    <path d="m101 9 6-5" stroke="#D98168" stroke-width="3" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+                <div>
+                  <p class="company-label">회사명</p>
+                  <h3>모플</h3>
+                  <p class="experience-period">2025.09 — 2026.03</p>
+                  <p class="experience-role">백엔드 · 데이터 파이프라인</p>
+                </div>
+              </div>
+              <div class="experience-detail">
+                <h4>분산 적재 방식 변경과 데이터 결과 검증</h4>
+                <ul class="copy-list">
+                  <li>Citus Coordinator 부하 집중 원인을 SQL 실행 계획과 데이터 이동 경로로 분석</li>
+                  <li>분산 키·조인 조건·co-location 검토 및 Worker 간 데이터 이동 축소</li>
+                  <li>dbt Custom Incremental로 분산 대상 테이블에 직접 적재해 배치 처리 시간 단축</li>
+                  <li>적재 전후 건수와 재고 수량 비음수 조건을 대조해 정합성 검증</li>
+                </ul>
+                <figure class="pencil-figure pencil-batch" data-pencil>
+                  <div class="pencil-stages">
+                    <div class="pencil-stage">
+                      <svg viewBox="0 0 160 110" fill="none" aria-hidden="true" focusable="false">
+                        <path class="pencil-shade" d="M32 72 117 41M33 78 122 45M35 84 124 51"></path>
+                        <g class="pencil-ink">
+                          <path
+                            class="pencil-echo"
+                            d="M29 26C30 9 130 9 131 26C132 43 28 44 29 26Z"
+                            transform="translate(.8 -.6)"
+                          ></path>
+                          <path
+                            class="pencil-stroke"
+                            pathLength="100"
+                            d="M29 26C30 9 130 9 131 26C132 43 28 44 29 26Z"
+                          ></path>
+                          <path
+                            class="pencil-echo"
+                            d="M29 27 30 76C30 96 129 96 130 75L131 27"
+                            transform="translate(.8 -.6)"
+                          ></path>
+                          <path
+                            class="pencil-stroke"
+                            pathLength="100"
+                            d="M29 27 30 76C30 96 129 96 130 75L131 27"
+                          ></path>
+                          <path
+                            class="pencil-echo"
+                            d="M30 50C48 65 111 64 130 48"
+                            transform="translate(.8 -.6)"
+                          ></path>
+                          <path class="pencil-stroke" pathLength="100" d="M30 50C48 65 111 64 130 48"></path>
+                          <path
+                            class="pencil-echo"
+                            d="M32 73C54 85 111 83 128 72"
+                            transform="translate(.8 -.6)"
+                          ></path>
+                          <path class="pencil-stroke" pathLength="100" d="M32 73C54 85 111 83 128 72"></path>
+                        </g>
+                      </svg>
+                      <p>분산 원본</p>
+                      <svg class="pencil-arrow" viewBox="0 0 55 30" fill="none" aria-hidden="true">
+                        <path
+                          class="pencil-stroke"
+                          pathLength="100"
+                          d="M4 18Q23 8 47 14M36 5 48 14 37 24"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="pencil-stage">
+                      <svg viewBox="0 0 160 110" fill="none" aria-hidden="true" focusable="false">
+                        <path
+                          class="pencil-shade"
+                          d="M35 65 125 32M35 71 126 38M36 77 125 44M39 82 127 50"
+                        ></path>
+                        <g class="pencil-ink">
+                          <path
+                            class="pencil-echo"
+                            d="M43 12 110 15 116 90 39 88 43 12Z"
+                            transform="translate(.8 -.6)"
+                          ></path>
+                          <path
+                            class="pencil-stroke"
+                            pathLength="100"
+                            d="M43 12 110 15 116 90 39 88 43 12Z"
+                          ></path>
+                          <path
+                            class="pencil-echo"
+                            d="M54 32 96 34M53 45 102 47M54 58 93 60M53 72 84 72"
+                            transform="translate(.8 -.6)"
+                          ></path>
+                          <path
+                            class="pencil-stroke"
+                            pathLength="100"
+                            d="M54 32 96 34M53 45 102 47M54 58 93 60M53 72 84 72"
+                          ></path>
+                        </g>
+                      </svg>
+                      <p>임시 테이블</p>
+                      <svg class="pencil-arrow" viewBox="0 0 55 30" fill="none" aria-hidden="true">
+                        <path
+                          class="pencil-stroke"
+                          pathLength="100"
+                          d="M4 18Q23 8 47 14M36 5 48 14 37 24"
+                        ></path>
+                      </svg>
+                    </div>
+                    <div class="pencil-stage">
+                      <svg viewBox="0 0 160 110" fill="none" aria-hidden="true" focusable="false">
+                        <path class="pencil-shade" d="M32 72 117 41M33 78 122 45M35 84 124 51"></path>
+                        <g class="pencil-ink">
+                          <path
+                            class="pencil-echo"
+                            d="M29 26C30 9 130 9 131 26C132 43 28 44 29 26Z"
+                            transform="translate(.8 -.6)"
+                          ></path>
+                          <path
+                            class="pencil-stroke"
+                            pathLength="100"
+                            d="M29 26C30 9 130 9 131 26C132 43 28 44 29 26Z"
+                          ></path>
+                          <path
+                            class="pencil-echo"
+                            d="M29 27 30 76C30 96 129 96 130 75L131 27"
+                            transform="translate(.8 -.6)"
+                          ></path>
+                          <path
+                            class="pencil-stroke"
+                            pathLength="100"
+                            d="M29 27 30 76C30 96 129 96 130 75L131 27"
+                          ></path>
+                          <path
+                            class="pencil-echo"
+                            d="M30 50C48 65 111 64 130 48"
+                            transform="translate(.8 -.6)"
+                          ></path>
+                          <path class="pencil-stroke" pathLength="100" d="M30 50C48 65 111 64 130 48"></path>
+                          <path
+                            class="pencil-echo"
+                            d="M32 73C54 85 111 83 128 72"
+                            transform="translate(.8 -.6)"
+                          ></path>
+                          <path class="pencil-stroke" pathLength="100" d="M32 73C54 85 111 83 128 72"></path>
+                        </g>
+                      </svg>
+                      <p>분산 대상</p>
+                    </div>
+                  </div>
+                  <div class="pencil-bypass">
+                    <span>변경 후 직접 적재</span>
+                    <svg viewBox="0 0 480 40" fill="none" aria-hidden="true">
+                      <path
+                        class="pencil-stroke"
+                        pathLength="100"
+                        d="M13 8C67 36 383 36 458 9M445 8 461 8 454 24"
+                      ></path>
+                    </svg>
+                  </div>
+                  <figcaption>
+                    임시 테이블을 거치는 재분배 경로를 분산 대상 테이블 직접 적재로 변경
+                  </figcaption>
+                </figure>
+                <ul class="tech-tags" aria-label="사용 기술">
+                  <li>PostgreSQL</li>
+                  <li>Citus</li>
+                  <li>dbt</li>
+                  <li>SQL</li>
+                </ul>
+                <div class="experience-reading">
+                  <a
+                    class="text-link"
+                    href="https://velog.io/@hsjni0110/DBT-PostgreSQL-Citus-에서는-기본-Incremental-전략이-비효율적이다"
+                  >
+                    적재 방식 분석 글 읽기
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="experience-row" data-reveal>
+              <div class="experience-company">
+                <span class="work-number">
+                  <svg
+                    class="sketch"
+                    viewBox="0 0 120 100"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M18 36 58 17l43 20-42 20L18 36Z" fill="#B4DCDD"></path>
+                    <path
+                      d="m18 50 41 20 42-20M18 65l41 20 42-20M18 36l40-19 43 20-42 20-41-21Z"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                    <path
+                      d="m92 13 3-8m9 16 8-2"
+                      stroke="#D98168"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                    ></path>
+                  </svg>
+                </span>
+                <div>
+                  <p class="company-label">회사명</p>
+                  <h3>스마트뉴비</h3>
+                  <p class="experience-period">2024.07 — 2024.12</p>
+                  <p class="experience-role">백엔드 개발</p>
+                </div>
+              </div>
+              <div class="experience-detail">
+                <h4>공고·추천 API와 테스트 작업 개선</h4>
+                <ul class="copy-list">
+                  <li>
+                    인턴메이트의 대외활동·채용 공고 CRUD, 사용자 정보 기반 추천, 인증·파일 처리 API 개발
+                  </li>
+                  <li>Spring Boot·MySQL 서비스 AWS 배포 및 Redis·S3 활용 기능 구현</li>
+                  <li>MapStruct로 DTO 변환 코드 정리, FixtureMonkey로 테스트 데이터 구성 간소화</li>
+                  <li>주요 API 인수 테스트 작성 및 코드 리뷰 참여</li>
+                </ul>
+                <ul class="tech-tags" aria-label="사용 기술">
+                  <li>Java</li>
+                  <li>Spring Boot</li>
+                  <li>MySQL</li>
+                  <li>Redis</li>
+                  <li>AWS S3</li>
+                </ul>
+                <div class="experience-reading">
+                  <a class="text-link" href="https://velog.io/@hsjni0110/Spring-Boot에-Mapstruct-도입하기">
+                    MapStruct 도입 글 읽기
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a class="text-link" href="https://velog.io/@hsjni0110/인수-테스트-시-초기-데이터-저장하기">
+                    인수 테스트 구성 글 읽기
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section about-section" id="about" aria-labelledby="about-title">
+        <div class="shell about-grid">
+          <div class="about-copy" data-reveal>
+            <h2 id="about-title">학력·교육·활동</h2>
+            <div class="bio">
+              <img
+                src="/images/portrait.webp"
+                alt="백엔드 개발자 한석진 프로필 사진"
+                width="96"
+                height="96"
+                loading="lazy"
+              />
+              <p>
+                백엔드 개발자 한석진입니다. 서비스에서 발생하는 문제를 데이터와 실행 기록으로 추적하고, 개선
+                결과를 직접 검증합니다.
+              </p>
+            </div>
+          </div>
+          <div class="credentials">
+            <article class="credential" data-reveal>
+              <header>
+                <h3>충남대학교 컴퓨터융합학부</h3>
+                <p class="credential-detail">학사 · 2020.03 — 2026.02</p>
+              </header>
+              <ul class="credential-description copy-list">
+                <li>동아리 백엔드 교육 및 팀 프로젝트 참여</li>
+                <li>스타트업 서비스 개발·데이터 처리 실무 경험</li>
+              </ul>
+            </article>
+            <article class="credential" data-reveal>
+              <header>
+                <h3>현대자동차 HINT 제조지능화 과정</h3>
+                <p class="credential-detail">2026.07 — 2026.10</p>
+              </header>
+              <ul class="credential-description copy-list">
+                <li>제조 공정·설비 데이터 학습 및 생산 현장 견학</li>
+                <li>공개 CNC 기록의 작업·멈춤·기록 누락을 구분하는 ForgeSync 개발</li>
+              </ul>
+            </article>
+            <article class="credential" data-reveal>
+              <header>
+                <h3>UC San Diego Qualcomm Institute</h3>
+                <p class="credential-detail">AI 연구 교육 프로그램 · 2025.01 — 2025.02</p>
+              </header>
+              <ul class="credential-description copy-list">
+                <li>비라벨 금융 뉴스를 활용한 BERT 준지도학습 연구</li>
+                <li>Self-training·의사 라벨링 적용 및 학습 조건 조정</li>
+                <li>5-Fold 교차검증과 문장 임베딩 기반 유사도 분석, 학술 논문 게재</li>
+              </ul>
+              <a
+                class="credential-source text-link"
+                href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12318857"
+              >
+                논문 보기 · 금융 감성 분석을 위한 BERT 모델 결합 준지도 학습 접근법
+                <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+            <article class="credential" data-reveal>
+              <header>
+                <h3>멋쟁이사자처럼 대학생</h3>
+                <p class="credential-detail">2024년 교육생 · 2025년 백엔드 운영진</p>
+              </header>
+              <ul class="credential-description copy-list">
+                <li>2024년 교육생: 백엔드 학습과 팀 프로젝트 참여, 프로젝트 요구사항·사용 맥락 검토</li>
+                <li>2025년 운영진: 교육생 과제·코드 리뷰, 로그와 코드로 오류 원인을 찾도록 피드백</li>
+                <li>반복 오류의 재현 방법·확인 항목을 Wiki로 정리해 운영진과 공유</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section shell skills" id="skills" data-reveal>
+        <h2>사용 기술</h2>
+        <ul class="tech-tags">
+          <li>Java</li>
+          <li>Spring Boot</li>
+          <li>MySQL</li>
+          <li>PostgreSQL</li>
+          <li>Citus</li>
+          <li>Redis</li>
+          <li>dbt</li>
+          <li>AWS S3</li>
+        </ul>
+      </section>
+      <section class="selected-work" id="cases" aria-labelledby="cases-title">
+        <div class="shell section-heading" data-reveal><h2 id="cases-title">대표 프로젝트</h2></div>
+        <article class="project-story" id="db-fleet-ops" data-project="db-fleet-ops">
+          <div class="shell">
+            <div class="project-heading" data-reveal>
+              <svg
+                class="sketch project-sketch"
+                viewBox="0 0 120 100"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M18 36 58 17l43 20-42 20L18 36Z" fill="#B4DCDD"></path>
+                <path
+                  d="m18 50 41 20 42-20M18 65l41 20 42-20M18 36l40-19 43 20-42 20-41-21Z"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+                <path d="m92 13 3-8m9 16 8-2" stroke="#D98168" stroke-width="3" stroke-linecap="round"></path>
+              </svg>
+              <div class="project-head">
+                <span class="project-count">01</span>
+                <strong>DB FleetOps</strong>
+                <span>개인 프로젝트 · 2026년</span>
+              </div>
+              <p class="service-intro">
+                느린 SQL의 원인을 추적하고 복구한 데이터의 정합성을 자동으로 검사하는 운영 콘솔
+              </p>
+            </div>
+            <div class="story-grid">
+              <div class="story-copy" data-reveal>
+                <h3>MySQL 쿼리 지연 진단과 시점 복구 검증</h3>
+                <ul class="story-description copy-list">
+                  <li>느린 쿼리를 클릭해 어떤 요청이 막고 있는지, 인덱스를 제대로 쓰는지 확인</li>
+                  <li>오류 직전 시점으로 별도 DB에 복구한 뒤 행 수와 업무 규칙 자동 검사</li>
+                </ul>
+                <div class="case-preview-links">
+                  <a class="text-link story-link" href="/projects/db-fleet-ops/">
+                    사례 읽기
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+              <figure class="project-figure">
+                <img
+                  src="/images/lock-wait.webp"
+                  srcset="
+                    /images/lock-wait-640.webp   640w,
+                    /images/lock-wait-1120.webp 1120w,
+                    /images/lock-wait-1600.webp 1600w
+                  "
+                  alt="잠금 대기 세션과 잠금을 가진 세션을 보여 주는 DB FleetOps 콘솔"
+                  sizes="(max-width: 760px) calc(100vw - 40px), min(1120px, calc(100vw - 96px))"
+                  loading="lazy"
+                  decoding="async"
+                  width="2766"
+                  height="1623"
+                />
+                <figcaption>
+                  <a class="figure-source" href="/images/lock-wait.jpg">
+                    화면 크게 보기
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="project-story text-case" id="speaktext" data-project="speaktext">
+          <div class="shell">
+            <div class="project-heading" data-reveal>
+              <svg
+                class="sketch project-sketch"
+                viewBox="0 0 120 100"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M18 22h79v48H58L39 85V70H18V22Z"
+                  fill="#F8E4D9"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                ></path>
+                <path
+                  d="M34 43v9m12-17v26m13-19v13m13-24v32m13-20v9"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                ></path>
+                <circle cx="102" cy="18" r="7" fill="#8CC7C8"></circle>
+              </svg>
+              <div class="project-head">
+                <span class="project-count">02</span>
+                <strong>SpeakText</strong>
+                <span>팀 프로젝트 · 2025년</span>
+              </div>
+              <p class="service-intro">소설을 등장인물별 대사와 음성으로 변환하는 작가용 편집 서비스</p>
+            </div>
+            <div class="story-grid">
+              <div class="story-copy" data-reveal>
+                <h3>
+                  발화자 색 구분과
+                  <br />
+                  대사 일괄 수정
+                </h3>
+                <ul class="story-description copy-list">
+                  <li>인물마다 다른 색으로 표시해 틀린 대사를 찾고, 여러 줄을 골라 발화자 변경</li>
+                </ul>
+                <div class="case-preview-links">
+                  <a class="text-link story-link" href="/projects/speaktext/">
+                    사례 읽기
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="project-story forge-story" id="forgesync" data-project="forgesync">
+          <div class="shell">
+            <div class="project-heading" data-reveal>
+              <svg
+                class="sketch project-sketch"
+                viewBox="0 0 120 100"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect
+                  x="16"
+                  y="18"
+                  width="87"
+                  height="61"
+                  rx="7"
+                  fill="#C1E1DF"
+                  stroke="currentColor"
+                  stroke-width="3"
+                ></rect>
+                <path
+                  d="M29 60h12l8-18 13 28 10-21h17M47 89h26M60 80v9"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+                <path d="m101 9 6-5" stroke="#D98168" stroke-width="3" stroke-linecap="round"></path>
+              </svg>
+              <div class="project-head">
+                <span class="project-count">03</span>
+                <strong>ForgeSync</strong>
+                <span>개인 프로젝트 · 2026년</span>
+              </div>
+              <p class="service-intro">공개 CNC 설비 기록을 재생하고 정지·가공 시간 변화를 조사하는 도구</p>
+            </div>
+            <div class="story-grid">
+              <div class="story-copy" data-reveal>
+                <h3>
+                  설비가 언제, 얼마나 멈췄는지
+                  <br />
+                  먼저 보여주는 화면
+                </h3>
+                <ul class="story-description copy-list">
+                  <li>설비가 멈춘 시간과 기록이 끊긴 시간을 구분</li>
+                  <li>가장 긴 정지 구간에서 운전 상태와 측정 기록을 바로 확인</li>
+                </ul>
+                <div class="case-preview-links">
+                  <a class="text-link story-link" href="/projects/forgesync/">
+                    사례 읽기
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="forge-comparison" aria-label="ForgeSync 화면 개선 전후 비교">
+                <figure>
+                  <figcaption>
+                    <span class="comparison-label">개선 전</span>
+                    <strong>정지와 기록 누락을 한 숫자로 집계</strong>
+                  </figcaption>
+                  <a
+                    class="comparison-image"
+                    href="/images/forgesync-before.webp"
+                    aria-label="개선 전 화면 크게 보기"
+                  >
+                    <img
+                      src="/images/before-1440.webp"
+                      srcset="
+                        /images/before-640.webp   640w,
+                        /images/before-1120.webp 1120w,
+                        /images/before-1440.webp 1440w
+                      "
+                      alt="개선 전: 정지와 기록 누락을 구분하기 어려웠던 대시보드"
+                      sizes="(max-width: 760px) calc(100vw - 40px), 50vw"
+                      loading="lazy"
+                      decoding="async"
+                      width="1440"
+                      height="900"
+                    />
+                  </a>
+                </figure>
+                <figure>
+                  <figcaption>
+                    <span class="comparison-label">개선 후</span>
+                    <strong>정지와 기록 누락을 나눠 표시</strong>
+                  </figcaption>
+                  <a
+                    class="comparison-image"
+                    href="/images/forgesync-overview.webp"
+                    aria-label="개선 후 화면 크게 보기"
+                  >
+                    <img
+                      src="/images/overview-1440.webp"
+                      srcset="
+                        /images/overview-640.webp   640w,
+                        /images/overview-1120.webp 1120w,
+                        /images/overview-1440.webp 1440w
+                      "
+                      alt="작업·멈춤·기록 없음을 나눠 보여주는 대시보드"
+                      sizes="(max-width: 760px) calc(100vw - 40px), 50vw"
+                      loading="lazy"
+                      decoding="async"
+                      width="1440"
+                      height="1000"
+                    />
+                  </a>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="section archive-section">
+        <div class="shell">
+          <div class="archive-heading"><h2>학습 프로젝트</h2></div>
+          <div class="more-list">
+            <a class="more-link" href="/projects/reservation-system/" data-reveal>
+              <div><h3>고속버스 예약 시스템</h3></div>
+              <p>결제 전 좌석 선점 및 5분 미결제 예약 해제</p>
+              <span>
+                사례 읽기
+                <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="section shell" id="repositories" aria-labelledby="repos-title">
+        <div class="writing-heading">
+          <h2 id="repos-title">GitHub 프로젝트</h2>
+          <a class="text-link" href="https://github.com/hsjni0110?tab=repositories">전체 저장소 보기 ↗</a>
+        </div>
+        <div id="repos" aria-live="polite">
+          <noscript>전체 저장소 보기에서 프로젝트를 확인하세요.</noscript>
+        </div>
+      </section>
+      <section class="section writing-section" id="writing" aria-labelledby="writing-title">
+        <div class="shell">
+          <div class="writing-heading">
+            <div>
+              <span class="section-label">Writing</span>
+              <h2 id="writing-title">기술 글</h2>
+            </div>
+            <a class="text-link" href="https://velog.io/@hsjni0110/posts">
+              전체 글 보기
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="writing-list">
+            <article data-reveal>
+              <svg
+                class="sketch writing-sketch"
+                viewBox="0 0 120 100"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="m29 13 65 7-6 71-65-7 6-71Z"
+                  fill="#FAF0D9"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                ></path>
+                <path
+                  d="m41 34 35 4m-37 9 35 4m-36 9 23 3"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                ></path>
+                <path
+                  d="m81 58 23-31 7 5-23 31-9 6 2-11Z"
+                  fill="#8CC7C8"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+              <time>2026.03.21</time>
+              <h3>
+                <a
+                  href="https://velog.io/@hsjni0110/DBT-PostgreSQL-Citus-에서는-기본-Incremental-전략이-비효율적이다"
+                >
+                  DBT + PostgreSQL + Citus 에서는 기본 Incremental 전략이 비효율적이다
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </h3>
+              <ul class="copy-list">
+                <li>임시 테이블 생성과 재분배에 시간이 걸리는 원인 분석</li>
+                <li>분산 테이블 직접 적재 방식의 구현과 적용 조건 정리</li>
+              </ul>
+              <ul class="tech-tags" aria-label="사용 기술">
+                <li>dbt</li>
+                <li>PostgreSQL</li>
+                <li>Citus</li>
+              </ul>
+            </article>
+            <article data-reveal>
+              <svg
+                class="sketch writing-sketch"
+                viewBox="0 0 120 100"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="m29 13 65 7-6 71-65-7 6-71Z"
+                  fill="#FAF0D9"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                ></path>
+                <path
+                  d="m41 34 35 4m-37 9 35 4m-36 9 23 3"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                ></path>
+                <path
+                  d="m81 58 23-31 7 5-23 31-9 6 2-11Z"
+                  fill="#8CC7C8"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+              <time>2025.07.26</time>
+              <h3>
+                <a href="https://velog.io/@hsjni0110/나의-Context-Engineering-활용-방안">
+                  나의 Context Engineering 활용 방안
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </h3>
+              <ul class="copy-list">
+                <li>Playwright MCP로 화면 구조를 파악하고 시나리오 테스트 작성</li>
+                <li>테스트로 기존 동작을 확인한 뒤 리팩터링하는 절차 정리</li>
+              </ul>
+              <ul class="tech-tags" aria-label="사용 기술">
+                <li>Context Engineering</li>
+                <li>Playwright MCP</li>
+                <li>AI Agent</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="contact-section" id="contact">
+        <div class="shell contact-grid" data-reveal>
+          <div>
+            <span class="section-label">연락</span>
+            <h2>채용 · 협업</h2>
+          </div>
+          <div>
+            <div class="contact-links">
+              <a class="button primary" href="mailto:seokjin.han010@gmail.com">
+                이메일로 연락하기
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="/resume.pdf">
+                이력서 PDF
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="https://github.com/hsjni0110">
+                GitHub
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="https://velog.io/@hsjni0110/posts">
+                Velog
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <a class="contact-address" href="mailto:seokjin.han010@gmail.com">seokjin.han010@gmail.com</a>
+          </div>
+          <form hidden id="inquiry" novalidate>
+            <label for="name">이름</label>
+            <input id="name" autocomplete="name" required maxlength="80" aria-describedby="name-error" />
+            <small id="name-error"></small>
+            <label for="email">이메일</label>
+            <input
+              id="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+              aria-describedby="email-error"
+            />
+            <small id="email-error"></small>
+            <label for="message">메시지</label>
+            <textarea
+              id="message"
+              rows="5"
+              maxlength="1000"
+              required
+              aria-describedby="message-error"
+            ></textarea>
+            <small id="message-error"></small>
+            <button class="button primary" type="submit">입력 확인</button>
+            <p role="status">입력값만 확인하며 이메일은 발송되지 않습니다.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="wordmark" href="/">© 한석진</a>
+        <a href="https://github.com/hsjni0110">GitHub</a>
+        <a href="https://velog.io/@hsjni0110/posts">Velog</a>
+        <a href="mailto:seokjin.han010@gmail.com">seokjin.han010@gmail.com</a>
+      </div>
+    </footer>
+    <button type="button" hidden class="to-top" aria-label="맨 위로">↑</button>
+  </body>
+</html>
