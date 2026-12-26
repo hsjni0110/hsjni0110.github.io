@@ -71,10 +71,41 @@ test("GitHub loading, failure, retry, safe cards and empty list", async ({ page 
   await expect(list).toContainText("표시할 프로젝트가 없습니다");
 });
 
+test("language filters use the loaded list before the six-card limit", async ({ page }) => {
+  let calls = 0;
+  await page.route(api, (route) => {
+    calls++;
+    return route.fulfill({ json: [
+      ...Array.from({ length: 6 }, (_, i) => ({ name: `java-${i}`, language: "Java" })),
+      { name: "python-demo", language: "Python" },
+      { name: "docs", language: null },
+      { name: "fork", language: "Ruby", fork: true },
+    ] });
+  });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#repositories");
+  const filters = page.getByRole("group", { name: "프로젝트 언어" });
+  const cards = page.locator("#repos article a");
+  await expect(filters.getByRole("button")).toHaveText(["전체", "Java", "Python", "기타"]);
+  await expect(cards).toHaveCount(6);
+  const python = filters.getByRole("button", { name: "Python" });
+  await python.click();
+  await expect(python).toHaveAttribute("aria-pressed", "true");
+  await expect(cards).toHaveText(["python-demo"]);
+  await filters.getByText("기타").click();
+  await expect(cards).toHaveText(["docs"]);
+  await filters.getByText("전체").click();
+  await expect(cards).toHaveCount(6);
+  await expect(python).toHaveAttribute("aria-pressed", "false");
+  expect(calls).toBe(1);
+});
+
 test("contact form checks required fields and email without sending", async ({ page }) => {
   await page.goto("/");
   const form = page.locator("#inquiry");
   const submit = form.getByRole("button");
+  await expect(form.getByRole("status")).toBeEmpty();
   await submit.click();
   await expect(form.locator("[aria-invalid=true]")).toHaveCount(3);
   await form.getByLabel("이름").fill("테스트");
@@ -84,5 +115,7 @@ test("contact form checks required fields and email without sending", async ({ p
   await form.getByLabel("이메일").fill("test@example.com");
   await expect(form.locator("[aria-invalid=true]")).toHaveCount(0);
   await submit.click();
-  await expect(form.getByRole("status")).toHaveText("입력 확인이 완료되었습니다. 이메일은 발송되지 않았습니다.");
+  await expect(form.getByRole("status")).toHaveText("입력 확인이 완료되었습니다.");
+  await form.getByLabel("이름").fill("수정");
+  await expect(form.getByRole("status")).toBeEmpty();
 });

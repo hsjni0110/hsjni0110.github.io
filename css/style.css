@@ -3132,6 +3132,37 @@ form[hidden] {
 .skills h2 {
   font-size: 32px;
 }
+#repo-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+#repo-filters button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 14px;
+}
+#repo-filters button:hover {
+  background: var(--soft);
+  border-color: var(--ink);
+}
+#repo-filters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+#repo-filters:not([hidden]) + #repos {
+  margin-top: 20px;
+}
+#inquiry [role="status"]:empty {
+  margin: 0;
+}
 #repos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));

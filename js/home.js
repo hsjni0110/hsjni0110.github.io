@@ -1,4 +1,5 @@
 const repos = document.querySelector("#repos");
+const filters = document.querySelector("#repo-filters");
 const account = "hsjni0110";
 let projectState = { status: "loading", items: [] };
 
@@ -9,13 +10,40 @@ function projectCard({ name, description, language }) {
     <p></p><span></span>`;
   card.querySelector("a").textContent = name;
   card.querySelector("p").textContent = description || "GitHub에서 코드와 문서를 확인하세요.";
-  card.querySelector("span").textContent = language || "GitHub";
+  card.querySelector("span").textContent = language || "기타";
   return card;
+}
+
+function renderCards() {
+  const { items, language } = projectState;
+  const matches = items.filter((item) => !language || (item.language || "기타") === language);
+  repos.replaceChildren(...matches.slice(0, 6).map(projectCard));
+  for (const button of filters.children) {
+    button.setAttribute("aria-pressed", String(button.value === language));
+  }
+}
+
+function renderFilters(items) {
+  const languages = new Set(items.map((item) => item.language || "기타"));
+  const buttons = ["", ...languages].map((language) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.value = language;
+    button.textContent = language || "전체";
+    button.setAttribute("aria-controls", "repos");
+    button.addEventListener("click", () => {
+      projectState.language = language;
+      renderCards();
+    });
+    return button;
+  });
+  filters.replaceChildren(...buttons);
 }
 
 function renderProjects() {
   const { status, items } = projectState;
   repos.dataset.status = status;
+  filters.hidden = status !== "success";
   if (status === "loading") {
     repos.textContent = "프로젝트 로딩 중…";
   } else if (status === "error") {
@@ -25,7 +53,8 @@ function renderProjects() {
   } else if (status === "empty") {
     repos.textContent = "표시할 프로젝트가 없습니다.";
   } else {
-    repos.replaceChildren(...items.map(projectCard));
+    renderFilters(items);
+    renderCards();
   }
 }
 
@@ -40,8 +69,8 @@ async function loadProjects() {
     });
     if (!response.ok) throw new Error(String(response.status));
     const data = await response.json();
-    const items = data.filter(({ fork, name }) => !fork && name !== "shared-life").slice(0, 6);
-    projectState = { status: items.length ? "success" : "empty", items };
+    const items = data.filter(({ fork, name }) => !fork && name !== "shared-life");
+    projectState = { status: items.length ? "success" : "empty", items, language: "" };
   } catch {
     projectState = { status: "error", items: [] };
   } finally {
@@ -82,7 +111,7 @@ function validate(field) {
 fields.forEach((field) =>
   field.addEventListener("input", () => {
     validate(field);
-    feedback.textContent = "입력값만 확인하며 이메일은 발송되지 않습니다.";
+    feedback.textContent = "";
   }),
 );
 
@@ -94,5 +123,5 @@ form.addEventListener("submit", (event) => {
     invalid.focus();
     return;
   }
-  feedback.textContent = "입력 확인이 완료되었습니다. 이메일은 발송되지 않았습니다.";
+  feedback.textContent = "입력 확인이 완료되었습니다.";
 });
