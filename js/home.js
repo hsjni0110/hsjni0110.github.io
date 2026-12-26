@@ -1,3 +1,66 @@
+const repos = document.querySelector("#repos");
+const account = "hsjni0110";
+let projectState = { status: "loading", items: [] };
+
+function projectCard({ name, description, language }) {
+  const card = document.createElement("article");
+  card.className = "repo-card";
+  card.innerHTML = `<h3><a href="https://github.com/${account}/${encodeURIComponent(name)}"></a> ↗</h3>
+    <p></p><span></span>`;
+  card.querySelector("a").textContent = name;
+  card.querySelector("p").textContent = description || "GitHub에서 코드와 문서를 확인하세요.";
+  card.querySelector("span").textContent = language || "GitHub";
+  return card;
+}
+
+function renderProjects() {
+  const { status, items } = projectState;
+  repos.dataset.status = status;
+  if (status === "loading") {
+    repos.textContent = "프로젝트 로딩 중…";
+  } else if (status === "error") {
+    repos.innerHTML =
+      '<div>프로젝트를 불러올 수 없습니다. <button class="button primary" type="button">재시도</button></div>';
+    repos.querySelector("button").addEventListener("click", loadProjects);
+  } else if (status === "empty") {
+    repos.textContent = "표시할 프로젝트가 없습니다.";
+  } else {
+    repos.replaceChildren(...items.map(projectCard));
+  }
+}
+
+async function loadProjects() {
+  projectState = { status: "loading", items: [] };
+  renderProjects();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(`https://api.github.com/users/${account}/repos?sort=updated&per_page=30`, {
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    const data = await response.json();
+    const items = data.filter(({ fork, name }) => !fork && name !== "shared-life").slice(0, 6);
+    projectState = { status: items.length ? "success" : "empty", items };
+  } catch {
+    projectState = { status: "error", items: [] };
+  } finally {
+    clearTimeout(timeout);
+    renderProjects();
+  }
+}
+// 목록 근처까지 읽은 경우에만 한 번 요청한다.
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadProjects();
+  }, { rootMargin: "400px 0px" });
+  observer.observe(document.querySelector("#repositories"));
+} else {
+  loadProjects();
+}
+
 const form = document.querySelector("#inquiry");
 const fields = [...form.querySelectorAll("input, textarea")];
 const feedback = form.querySelector('[role="status"]');

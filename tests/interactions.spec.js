@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 
+const api = "https://api.github.com/users/hsjni0110/repos*";
+
 test("mobile menu, scroll thresholds and return to top", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -27,15 +29,46 @@ test("mobile menu, scroll thresholds and return to top", async ({ page }) => {
   await expect(top).toBeVisible();
 });
 
-test("project cases load without external data requests", async ({ page }) => {
-  const requests = [];
-  page.on("request", (request) => {
-    if (["fetch", "xhr"].includes(request.resourceType())) requests.push(request.url());
+test("GitHub loading, failure, retry, safe cards and empty list", async ({ page }) => {
+  let respond;
+  const pending = new Promise((resolve) => {
+    respond = resolve;
   });
-  await page.goto("/#cases");
+  let calls = 0;
+  await page.route(api, async (route) => {
+    calls++;
+    if (calls === 1) {
+      await pending;
+      return route.fulfill({ status: 403 });
+    }
+    return route.fulfill({
+      json:
+        calls === 2
+          ? [
+              { name: "test", description: "<img src=x>", language: "Java" },
+              { name: "fork", fork: true },
+            ]
+          : [],
+    });
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
   await expect(page.locator("#cases [data-project]")).toHaveCount(3);
-  await expect(page.locator("#contact a[href='https://github.com/hsjni0110']")).toBeVisible();
-  expect(requests).toEqual([]);
+  expect(calls).toBe(0);
+  await page.locator('#menu a[href="/#repositories"]').click();
+  const list = page.locator("#repos");
+  await expect(list).toContainText("로딩 중");
+  respond();
+  await expect(list).toContainText("프로젝트를 불러올 수 없습니다");
+  await list.getByRole("button", { name: "재시도" }).click();
+  await expect(list.locator("article")).toHaveCount(1);
+  await expect(list).toContainText("<img src=x>");
+  await expect(list.locator("img")).toHaveCount(0);
+  await expect(list.locator("a")).toHaveAttribute("href", "https://github.com/hsjni0110/test");
+  await page.locator("#repositories").scrollIntoViewIfNeeded();
+  expect(calls).toBe(2);
+  await page.reload();
+  await expect(list).toContainText("표시할 프로젝트가 없습니다");
 });
 
 test("contact form checks required fields and email without sending", async ({ page }) => {
